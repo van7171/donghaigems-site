@@ -40,7 +40,7 @@
   .nav-cta{border:1px solid var(--accent);color:var(--accent);padding:8px 14px;border-radius:2px;font-size:14px}
   .nav-cta:hover{background:var(--accent);color:#fff;text-decoration:none}
 
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:84px 0 72px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:84px;padding-bottom:72px}
   .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
   h1{font-size:clamp(32px,4vw,48px);line-height:1.12;margin:0 0 22px;max-width:19ch}
   .lede{font-size:clamp(16.5px,1.7vw,19px);color:var(--body);max-width:34em;margin:0 0 30px}
@@ -55,11 +55,12 @@
 
   .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
   .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-  .strip div{padding:20px 22px;font-size:14px;color:var(--body);border-left:1px solid var(--line)}
-  .strip div:first-child{border-left:none;padding-left:0}
+  .strip .wrap > div{padding:20px 22px;font-size:14px;color:var(--body);border-left:1px solid var(--line)}
+  .strip .wrap > div:first-child{border-left:none;padding-left:0}
   .strip b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;font-weight:600}
 
   section{padding:92px 0}
+  section[id]{scroll-margin-top:80px}
   .sec-head{max-width:640px;margin-bottom:44px}
   h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 12px}
   .sec-head p{margin:0;color:var(--muted);font-size:16.5px}
@@ -72,7 +73,7 @@
   .card .art{aspect-ratio:1/1;background:#f3eee9}
   .card .art svg{display:block;width:100%;height:100%}
   .card .body{padding:22px 22px 26px;display:flex;flex-direction:column;flex:1}
-  .tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  .tag{align-self:flex-start;display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
     background:var(--accent-soft);padding:4px 9px;border-radius:2px;margin-bottom:12px}
   .card h3{font-size:19px;margin:0 0 8px}
   .card p{margin:0 0 14px;color:var(--muted);font-size:15px}
@@ -86,7 +87,12 @@
   .steps span{color:var(--muted);font-size:15.5px}
 
   .sample{background:var(--accent);color:#fff;border-radius:6px;padding:56px;display:grid;
-    grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+    grid-template-columns:1.2fr .8fr;gap:12px 40px;align-items:center;
+    grid-template-areas:"h2 price" "p price" "btn price"}
+  .sample h2{grid-area:h2}
+  .sample p{grid-area:p}
+  .sample .btn{grid-area:btn;justify-self:start}
+  .sample .price{grid-area:price;align-self:center;justify-self:end}
   .sample h2{color:#fff;margin-bottom:10px}
   .sample p{color:rgba(255,255,255,.82);margin:0 0 22px;max-width:34em}
   .sample .price{font-family:Georgia,serif;font-size:64px;line-height:1}
@@ -123,15 +129,27 @@
     .bar{height:60px;gap:10px}
     .brand{font-size:15px;letter-spacing:.12em}
     .nav-cta{padding:7px 11px;font-size:13px}
-    .hero{grid-template-columns:1fr;gap:30px;padding:44px 0 40px}
-    .hero-art{max-width:420px;margin:0 auto}
+    .hero{grid-template-columns:1fr;gap:26px;padding-top:36px;padding-bottom:36px}
+    .hero-art{max-width:320px;margin:0 auto}
+    .actions{flex-direction:column;align-items:stretch;gap:12px}
+    .actions .btn{text-align:center;padding:15px 20px}
+    .actions .link{text-align:center;border-bottom:none;text-decoration:underline;text-underline-offset:3px}
+    .card .art{aspect-ratio:4/3}
+    .steps li{padding-left:44px}
+    .steps li::before{width:30px;height:30px;font-size:13px}
+    .sample .price{font-size:46px}
+    .sample .price small{font-size:14px;margin-top:6px}
+    .sample .btn{display:block;text-align:center}
+    .contact .mail{font-size:22px;word-break:break-all}
+    footer .wrap{flex-direction:column;gap:6px}
     .hero-art{order:-1}
     .strip .wrap{grid-template-columns:1fr 1fr}
-    .strip div{border-left:none;border-top:1px solid var(--line);padding:16px 0}
-    .strip div:nth-child(odd){padding-right:18px}
+    .strip .wrap > div{border-left:none;border-top:1px solid var(--line);padding:16px 0}
+    .strip .wrap > div:nth-child(odd){padding-right:18px}
     .grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr;gap:26px}
-    .sample{grid-template-columns:1fr;padding:36px 28px}
+    .sample{grid-template-columns:1fr;grid-template-areas:"h2" "price" "p" "btn";padding:32px 22px;gap:14px}
+    .sample .price{justify-self:start}
     .facts{grid-template-columns:1fr}
     section{padding:64px 0}
     nav{gap:16px}
@@ -239,12 +257,10 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sample">
-      <div>
-        <h2>Start with the sample pack</h2>
-        <p>Twelve bracelets, three price bands, shipping and duty included. Keep them, photograph them, put them on the shelf — the $99 comes off your first order.</p>
-        <a class="btn" href="mailto:hello@donghaigems.com?subject=Sample%20pack%20%2499">Order the $99 sample pack</a>
-      </div>
+      <h2>Start with the sample pack</h2>
       <div class="price">$99<small>credited to your first order</small></div>
+      <p>Twelve bracelets, three price bands, shipping and duty included. Keep them, photograph them, put them on the shelf — the $99 comes off your first order.</p>
+      <a class="btn" href="mailto:hello@donghaigems.com?subject=Sample%20pack%20%2499">Order the $99 sample pack</a>
     </div>
   </div>
 </section>
@@ -252,6 +268,7 @@
 <section>
   <div class="wrap">
     <div class="sec-head">
+      <div class="eyebrow">Why us</div>
       <h2>Why stores work with us</h2>
     </div>
     <div class="facts">
