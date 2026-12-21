@@ -1,3 +1,4 @@
 live.html
 *.png
 !og.png
+.vercel/
