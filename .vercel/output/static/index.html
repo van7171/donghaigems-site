@@ -376,4 +376,12 @@
 <script>
 document.getElementById('inquiry').addEventListener('submit', function (e) {
   e.preventDefault();
-  var f =
+  var f = e.target;
+  var body = ['Store: ' + f.store.value, 'City: ' + f.city.value, 'Email: ' + f.email.value,
+              'Price band: ' + f.band.value, '', f.note.value].join('\n');
+  location.href = 'mailto:hello@donghaigems.com?subject=' + encodeURIComponent('Wholesale inquiry - ' + f.store.value)
+                + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
