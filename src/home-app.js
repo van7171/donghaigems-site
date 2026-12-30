@@ -60,6 +60,29 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 document.addEventListener('click', function (e) {
+  var ask = e.target.closest('[data-ask]');
+  if (!ask) return;
+  var name = ask.getAttribute('data-ask');
+  var f = document.getElementById('inquiry');
+  if (!f) return;
+  if (ask.tagName === 'A') e.preventDefault();
+  if (f.sign) f.sign.value = name;
+  if (f.note) {
+    var line = name === 'New designs'
+      ? 'Interested in the new designs: Blossom Hour, Golden Ripple, Bubble Quartz.'
+      : 'Interested in ' + name + '.';
+    if (!f.note.value.trim()) f.note.value = line;
+    else if (f.note.value.indexOf(name) === -1) f.note.value += '\n' + line;
+  }
+  var contact = document.getElementById('contact');
+  if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(function () {
+    var store = document.getElementById('f-store');
+    if (store) store.focus({ preventScroll: true });
+  }, 450);
+});
+
+document.addEventListener('click', function (e) {
   var btn = e.target.closest('[data-copy]');
   if (!btn) return;
   var text = btn.getAttribute('data-copy');

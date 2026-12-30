@@ -20,6 +20,6 @@ The script rewrites `index.html` and `zodiac/index.html`. Commit the source chan
 
 ## Notes
 
-- Photos live in `photos/zodiac/` (`warm-NN.webp`, `white-NN.webp`).
+- Photos live in `photos/zodiac/` (`warm-NN.webp`, `white-NN.webp`) and `photos/new/` (new-design photos).
 - Social images `og.png` and `zodiac/og.png` are static 1200×630 files.
 - Stone names and sizes are approximate supplier naming; confirm with the supplier before customer-facing edits.
