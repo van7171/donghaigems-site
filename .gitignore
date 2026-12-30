@@ -1,4 +1,6 @@
 live.html
 *.png
 !og.png
+!zodiac/og.png
+__pycache__/
 .vercel/
