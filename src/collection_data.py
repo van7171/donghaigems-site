@@ -1,6 +1,7 @@
 DESIGNS = [
     {
         'id': 'blossom',
+        'dots': ['#7B4FA0', '#D9A441', '#EDE6DA', '#3B2F2A'],
         'no': '01',
         'cn': '繁锦归时',
         'name': 'Blossom Hour',
@@ -23,6 +24,7 @@ DESIGNS = [
     },
     {
         'id': 'golden',
+        'dots': ['#D9A441', '#B5651D', '#A83232', '#EDE6DA'],
         'no': '02',
         'cn': '浮光跃金',
         'name': 'Golden Ripple',
@@ -52,6 +54,7 @@ DESIGNS = [
     },
     {
         'id': 'soft-glow',
+        'dots': ['#E6A7B7', '#F1C6CF', '#EDE6DA'],
         'no': '03',
         'cn': '柔光物语',
         'name': 'Soft Glow',
@@ -71,6 +74,7 @@ DESIGNS = [
     },
     {
         'id': 'lavender',
+        'dots': ['#B79AD1', '#D9A7C7', '#7B4FA0'],
         'no': '04',
         'cn': '薰衣草',
         'name': 'Lavender',
@@ -93,6 +97,7 @@ DESIGNS = [
     },
     {
         'id': 'spring-hills',
+        'dots': ['#6F8F5E', '#DCE3D2', '#4A3728'],
         'no': '05',
         'cn': '春山可望',
         'name': 'Spring Hills',
@@ -113,6 +118,7 @@ DESIGNS = [
     },
     {
         'id': 'second-spring',
+        'dots': ['#4A3728', '#6F8F5E', '#EDE6DA'],
         'no': '06',
         'cn': '枯木逢春',
         'name': 'Second Spring',
@@ -133,6 +139,7 @@ DESIGNS = [
     },
     {
         'id': 'bubble',
+        'dots': ['#EDE6DA', '#6FA9C9', '#E6A7B7'],
         'no': '07',
         'cn': '白水晶基础款',
         'name': 'Bubble Quartz',
@@ -155,6 +162,7 @@ DESIGNS = [
 STANDARD_STYLES = [
     {
         'id': 'clear-quartz',
+        'dot': '#E7E2D8',
         'no': '01',
         'name': 'Clear Quartz',
         'stone': 'Clear quartz',
@@ -169,6 +177,7 @@ STANDARD_STYLES = [
     },
     {
         'id': 'himalayan-clear-quartz',
+        'dot': '#DDE4E6',
         'no': '02',
         'name': 'Himalayan Clear Quartz',
         'stone': 'Clear quartz (Himalayan material)',
@@ -183,6 +192,7 @@ STANDARD_STYLES = [
     },
     {
         'id': 'white-labradorite',
+        'dot': '#C9D2D8',
         'no': '03',
         'name': 'White Labradorite',
         'stone': 'White labradorite',
@@ -197,6 +207,7 @@ STANDARD_STYLES = [
     },
     {
         'id': 'smoky-quartz',
+        'dot': '#8B7563',
         'no': '04',
         'name': 'Smoky Quartz',
         'stone': 'Smoky quartz',
@@ -211,6 +222,7 @@ STANDARD_STYLES = [
     },
     {
         'id': 'amethyst',
+        'dot': '#7B4FA0',
         'no': '05',
         'name': 'Amethyst',
         'stone': 'Amethyst',
@@ -225,6 +237,7 @@ STANDARD_STYLES = [
     },
     {
         'id': 'rose-quartz',
+        'dot': '#E6A7B7',
         'no': '06',
         'name': 'Rose Quartz',
         'stone': 'Rose quartz',
@@ -239,6 +252,7 @@ STANDARD_STYLES = [
     },
     {
         'id': 'strawberry-quartz',
+        'dot': '#C65A52',
         'no': '07',
         'name': 'Strawberry Quartz',
         'stone': 'Strawberry quartz',
@@ -253,6 +267,7 @@ STANDARD_STYLES = [
     },
     {
         'id': 'citrine',
+        'dot': '#D9A441',
         'no': '08',
         'name': 'Citrine',
         'stone': 'Citrine (yellow quartz)',
@@ -266,6 +281,7 @@ STANDARD_STYLES = [
     },
     {
         'id': 'aquamarine',
+        'dot': '#6FA9C9',
         'no': '09',
         'name': 'Aquamarine',
         'stone': 'Aquamarine',

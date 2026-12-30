@@ -54,6 +54,7 @@
   nav a:hover{color:var(--ink);text-decoration:none}
   .nav-cta{border:1px solid var(--accent);color:var(--accent);padding:9px 16px;border-radius:3px;font-size:13.5px;transition:background .2s ease,color .2s ease}
   .nav-cta:hover{background:var(--accent);color:#fff;text-decoration:none}
+  .nav-current{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold);text-decoration-thickness:1px}
 
   .eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:600}
   .crumbs{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:16px;flex-wrap:wrap}
@@ -207,12 +208,20 @@
   .form input.hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
   .form button[type=submit]:disabled{opacity:.7;cursor:default}
 
-  .foot{background:#2B1F17;color:rgba(247,239,226,.68);padding:30px 0;font-size:13px}
-  .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-  .foot a{color:rgba(247,239,226,.78)}
-  .foot a:hover{color:#F7EFE2}
-  .foot b{font-family:var(--serif);font-weight:400;color:#F7EFE2;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-  .foot .foot-links{display:flex;gap:16px;flex-wrap:wrap}
+  .foot{background:#2B1F17;color:rgba(247,239,226,.7);padding:54px 0 26px;font-size:13.5px}
+  .foot-top{display:grid;grid-template-columns:1.35fr .8fr 1fr;gap:40px;padding-bottom:34px;border-bottom:1px solid rgba(247,239,226,.14)}
+  .foot-logo{display:inline-block;font-family:var(--serif);font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#F7EFE2;text-decoration:none}
+  .foot-logo:hover{color:#F7EFE2;text-decoration:none}
+  .foot-logo i{font-style:normal;color:var(--gold);font-size:12px;margin-left:4px;vertical-align:middle}
+  .foot-brand p{margin:12px 0 10px;max-width:38ch;line-height:1.7;color:rgba(247,239,226,.7)}
+  .foot-meta{font-size:11.5px;letter-spacing:.06em;color:rgba(247,239,226,.48)}
+  .foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .foot-col b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
+  .foot-col a{color:rgba(247,239,226,.78);font-size:13.5px;overflow-wrap:anywhere}
+  .foot-col a:hover{color:#F7EFE2;text-decoration:none}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:12px;color:rgba(247,239,226,.5)}
+  .foot-bottom a{color:rgba(247,239,226,.68)}
+  .foot-bottom a:hover{color:#F7EFE2;text-decoration:none}
 
   /* detail modal */
   .modal{position:fixed;inset:0;z-index:2500;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -245,6 +254,20 @@
   .detail-actions .btn:hover{background:#844d29}
   .detail-actions .btn-ghost{background:transparent;border:1px solid currentColor;padding:11px 18px;border-radius:3px;font-size:14.5px;color:#5b4636;opacity:.8}
   .detail-actions .btn-ghost:hover{opacity:1}
+
+  .more-collections{padding:72px 0 0}
+  .more-head{margin-bottom:26px}
+  .more-head h2{font-size:clamp(26px,3vw,36px);line-height:1.15}
+  .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .more-card{position:relative;display:block;border-radius:8px;overflow:hidden;aspect-ratio:16/7;background:#EADDCB;box-shadow:0 22px 46px -36px rgba(43,31,23,.5)}
+  .more-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+  .more-card:hover img{transform:scale(1.04)}
+  .more-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 32%,rgba(20,14,10,.8) 100%)}
+  .more-copy{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;color:#fff}
+  .more-copy .k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,248,236,.82);font-weight:600;margin-bottom:5px}
+  .more-copy h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0 0 4px;color:#fff}
+  .more-copy span{font-size:13px;color:rgba(255,248,236,.88);line-height:1.5}
+  .more-card:hover{text-decoration:none}
 
   @media(max-width:960px){
     .hero{grid-template-columns:1fr;gap:44px;padding-top:48px;padding-bottom:60px}
@@ -302,6 +325,18 @@
     .sample-card{padding:24px}
     .contact{padding:56px 0}
   }
+  @media(max-width:720px){
+    .foot{padding:42px 0 22px}
+    .foot-top{grid-template-columns:1fr 1fr;gap:28px 24px}
+    .foot-brand{grid-column:1/-1}
+    .foot-bottom{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+  @media(max-width:720px){
+    .more-collections{padding:48px 0 0}
+    .more-grid{grid-template-columns:1fr;gap:16px}
+    .more-card{aspect-ratio:16/9}
+    .more-copy{left:18px;right:18px;bottom:16px}
+  }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -318,7 +353,7 @@
   <div class="wrap bar">
     <a class="brand" href="../">Donghai Gems<i>✦</i></a>
     <nav aria-label="Main">
-      <a href="#collection">Zodiac Collection</a>
+      <a href="#collection" class="nav-current" aria-current="page">Zodiac Collection</a>
       <a href="#elements">Elements</a>
       <a href="../standard/">Standard styles</a>
       <a href="../designs/">New designs</a>
@@ -480,6 +515,25 @@
   </div>
 </div>
 
+<section class="more-collections" aria-label="Explore more collections">
+  <div class="wrap">
+    <div class="more-head">
+      <div class="eyebrow">More from Donghai</div>
+      <h2>Explore the other collections</h2>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../standard/">
+        <img src="../photos/standard/citrine-1.webp" alt="Citrine crystal bracelet from the standard styles collection" loading="lazy" decoding="async" width="800" height="800">
+        <div class="more-copy"><div class="k">Standard styles · 9 designs</div><h3>The single-stone classics</h3><span>Clear quartz, amethyst, rose quartz, citrine and more →</span></div>
+      </a>
+      <a class="more-card" href="../designs/">
+        <img src="../photos/new/golden-1.webp" alt="Golden Ripple crystal bracelet from the new designs collection" loading="lazy" decoding="async" width="800" height="800">
+        <div class="more-copy"><div class="k">New designs · 7 styles</div><h3>Beyond the zodiac</h3><span>Soft pinks, lavender, amber, moss green and agarwood →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <div class="catalogue">
   <div class="wrap">
     <span class="star">✦</span>
@@ -632,15 +686,29 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div><b>Donghai Gems</b> · Jun Cheng International · Lianyungang, Jiangsu</div>
-    <div class="foot-links">
-      <a href="../">Home</a>
-      <a href="../standard/">Standard styles</a>
-      <a href="../designs/">New designs</a>
-      <a href="#wholesale">Wholesale</a>
-      <a href="#contact">Contact</a>
-      <a href="#top">Back to top ↑</a>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-logo" href="../">Donghai Gems<i>✦</i></a>
+        <p>Crystal bracelets from Donghai, Jiangsu — zodiac stories, single-stone classics and new designs.</p>
+        <div class="foot-meta">Jun Cheng International · Lianyungang, Jiangsu</div>
+      </div>
+      <div class="foot-col">
+        <b>Collections</b>
+        <a href="../zodiac/">Zodiac Collection</a>
+        <a href="../standard/">Standard styles</a>
+        <a href="../designs/">New designs</a>
+      </div>
+      <div class="foot-col">
+        <b>Wholesale</b>
+        <a href="#wholesale">Wholesale terms</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:hello@donghaigems.com">hello@donghaigems.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
       <span>© 2026 Donghai Gems · donghaigems.com</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>

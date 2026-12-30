@@ -54,6 +54,7 @@
   nav a:hover{color:var(--ink);text-decoration:none}
   .nav-cta{border:1px solid var(--accent);color:var(--accent);padding:9px 16px;border-radius:3px;font-size:13.5px;transition:background .2s ease,color .2s ease}
   .nav-cta:hover{background:var(--accent);color:#fff;text-decoration:none}
+  .nav-current{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold);text-decoration-thickness:1px}
 
   .eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:600}
   .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:82px}
@@ -76,6 +77,11 @@
   .arch-card .name{font-family:var(--serif);font-size:22px;line-height:1.15;margin:3px 0 2px}
   .arch-card .theme{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:14.5px}
   .arch-card .card-link{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--accent);border-bottom:1px solid rgba(150,88,47,.35)}
+
+  .stone-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 1px rgba(43,31,23,.14)}
+  .dz-dots{display:inline-flex;align-items:center;margin-right:8px;vertical-align:middle}
+  .dz-dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:-3px;box-shadow:0 0 0 1px rgba(250,245,236,.9)}
+  .dz-dots i:first-child{margin-left:0}
 
   .strip{background:#F0E5D4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -184,17 +190,31 @@
   .form input.hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
   .form button[type=submit]:disabled{opacity:.7;cursor:default}
 
-  .foot{background:#2B1F17;color:rgba(247,239,226,.68);padding:30px 0;font-size:13px}
-  .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-  .foot b{font-family:var(--serif);font-weight:400;color:#F7EFE2;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-  .foot a{color:rgba(247,239,226,.78)}
-  .foot a:hover{color:#F7EFE2}
-  .foot .foot-links{display:flex;gap:16px;flex-wrap:wrap}
+  .foot{background:#2B1F17;color:rgba(247,239,226,.7);padding:54px 0 26px;font-size:13.5px}
+  .foot-top{display:grid;grid-template-columns:1.35fr .8fr 1fr;gap:40px;padding-bottom:34px;border-bottom:1px solid rgba(247,239,226,.14)}
+  .foot-logo{display:inline-block;font-family:var(--serif);font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#F7EFE2;text-decoration:none}
+  .foot-logo:hover{color:#F7EFE2;text-decoration:none}
+  .foot-logo i{font-style:normal;color:var(--gold);font-size:12px;margin-left:4px;vertical-align:middle}
+  .foot-brand p{margin:12px 0 10px;max-width:38ch;line-height:1.7;color:rgba(247,239,226,.7)}
+  .foot-meta{font-size:11.5px;letter-spacing:.06em;color:rgba(247,239,226,.48)}
+  .foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .foot-col b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
+  .foot-col a{color:rgba(247,239,226,.78);font-size:13.5px;overflow-wrap:anywhere}
+  .foot-col a:hover{color:#F7EFE2;text-decoration:none}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:12px;color:rgba(247,239,226,.5)}
+  .foot-bottom a{color:rgba(247,239,226,.68)}
+  .foot-bottom a:hover{color:#F7EFE2;text-decoration:none}
 
   .crumbs{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:16px;flex-wrap:wrap}
   .crumbs a{color:var(--accent)}
   .crumbs .sep{color:var(--gold);font-size:9px}
-  .arch>img{aspect-ratio:1/1}
+  .arch-collage{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;aspect-ratio:1/1;padding:6px;background:var(--paper);border-radius:250px 250px 10px 10px;overflow:hidden;box-shadow:0 34px 70px -38px rgba(43,31,23,.55)}
+  .arch-collage img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px}
+  .arch-seal{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:116px;height:116px;border-radius:50%;background:var(--paper);border:1px solid rgba(196,154,98,.7);box-shadow:0 16px 32px -18px rgba(43,31,23,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+  .arch-seal:hover{text-decoration:none;transform:translate(-50%,-50%) scale(1.04);box-shadow:0 20px 38px -18px rgba(43,31,23,.7)}
+  .arch-seal span{color:var(--gold);font-size:11px;line-height:1}
+  .arch-seal b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;color:var(--accent)}
+  .arch-seal small{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1.35;text-align:center}
 
   .collection{padding:72px 0 64px}
   .sec-head{max-width:760px;margin-bottom:36px}
@@ -250,6 +270,21 @@
   .detail-actions .btn-ghost{background:transparent;border:1px solid currentColor;padding:11px 18px;border-radius:3px;font-size:14.5px;color:var(--body);opacity:.8}
   .detail-actions .btn-ghost:hover{opacity:1}
 
+  .more-collections{padding:72px 0 0}
+  .more-head{margin-bottom:26px}
+  .more-head h2{font-size:clamp(26px,3vw,36px);line-height:1.15}
+  .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .more-card{position:relative;display:block;border-radius:8px;overflow:hidden;aspect-ratio:16/7;background:#EADDCB;box-shadow:0 22px 46px -36px rgba(43,31,23,.5)}
+  .more-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+  .more-card:hover img{transform:scale(1.04)}
+  .more-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 32%,rgba(20,14,10,.8) 100%)}
+  .more-copy{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;color:#fff}
+  .more-copy .k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,248,236,.82);font-weight:600;margin-bottom:5px}
+  .more-copy h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0 0 4px;color:#fff}
+  .more-copy span{font-size:13px;color:rgba(255,248,236,.88);line-height:1.5}
+  .more-card:hover{text-decoration:none}
+  .more-collections+.wholesale{padding-top:52px}
+
   @media(max-width:960px){
     .hero{grid-template-columns:1fr;gap:44px;padding-top:48px;padding-bottom:60px}
     .arch{justify-self:center;max-width:440px}
@@ -289,6 +324,9 @@
     .arch-card .card-link{margin-top:4px;font-size:12px}
     .to-top{right:14px;bottom:14px;width:38px;height:38px}
     .collection{padding:52px 0 48px}
+    .arch-seal{width:92px;height:92px}
+    .arch-seal b{font-size:24px}
+    .arch-seal small{font-size:7.5px;letter-spacing:.12em}
     .p-grid{grid-template-columns:1fr;gap:30px}
     .p-card h3{font-size:24px}
     .wholesale{padding:0 0 48px}
@@ -299,6 +337,19 @@
     .form{grid-template-columns:1fr}
     .sample-card{padding:24px}
     .contact{padding:56px 0}
+  }
+  @media(max-width:720px){
+    .foot{padding:42px 0 22px}
+    .foot-top{grid-template-columns:1fr 1fr;gap:28px 24px}
+    .foot-brand{grid-column:1/-1}
+    .foot-bottom{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+  @media(max-width:720px){
+    .more-collections{padding:48px 0 0}
+    .more-grid{grid-template-columns:1fr;gap:16px}
+    .more-card{aspect-ratio:16/9}
+    .more-copy{left:18px;right:18px;bottom:16px}
+    .more-collections+.wholesale{padding-top:48px}
   }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -315,7 +366,7 @@
     <a class="brand" href="../">Donghai Gems<i>✦</i></a>
     <nav aria-label="Main">
       <a href="../zodiac/">Zodiac Collection</a>
-      <a href="#collection">Standard styles</a>
+      <a href="#collection" class="nav-current" aria-current="page">Standard styles</a>
       <a href="../designs/">New designs</a>
       <a href="#wholesale">Wholesale</a>
       <a href="#contact">Contact</a>
@@ -337,13 +388,17 @@
     <div class="micro">6, 8 and 10 mm quoted on request · 30 pieces per design</div>
   </div>
   <div class="arch">
-    <img src="../photos/standard/amethyst-1.webp" width="500" height="500" fetchpriority="high" alt="Amethyst crystal bracelet in deep violet">
-    <div class="arch-card">
-      <div class="no">05 · Standard style</div>
-      <div class="name">Amethyst</div>
-      <div class="theme">Deep violet, classic and vivid</div>
-      <a class="card-link" href="#amethyst">See Amethyst →</a>
+    <div class="arch-collage">
+      <img src="../photos/standard/amethyst-1.webp" width="500" height="500" fetchpriority="high" decoding="async" alt="Amethyst crystal bracelet in deep violet">
+      <img src="../photos/standard/rose-quartz-1.webp" width="500" height="500" decoding="async" alt="Rose quartz crystal bracelet in soft pink">
+      <img src="../photos/standard/citrine-1.webp" width="500" height="500" decoding="async" alt="Citrine crystal bracelet in warm honey yellow">
+      <img src="../photos/standard/aquamarine-1.webp" width="500" height="500" decoding="async" alt="Aquamarine crystal bracelet in sky blue">
     </div>
+    <a class="arch-seal" href="#collection" aria-label="Explore the nine standard styles">
+      <span aria-hidden="true">✦</span>
+      <b>9</b>
+      <small>Standard<br>styles</small>
+    </a>
   </div>
 </div>
 
@@ -366,55 +421,55 @@
     <div class="p-grid">
         <article class="p-card" id="clear-quartz" data-stone="clear-quartz" tabindex="0" role="button" aria-label="View Clear Quartz details">
           <div class="p-media"><img src="../photos/standard/clear-quartz-1.webp" alt="Clear quartz bracelet styled on a dark background" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/clear-quartz-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">01 · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:#E7E2D8"></span>01 · Standard</div>
           <h3>Clear Quartz</h3>
           <div class="p-theme">Clean, glassy and endlessly wearable</div>
         </article>
         <article class="p-card" id="himalayan-clear-quartz" data-stone="himalayan-clear-quartz" tabindex="0" role="button" aria-label="View Himalayan Clear Quartz details">
           <div class="p-media"><img src="../photos/standard/himalayan-clear-quartz-1.webp" alt="Himalayan clear quartz bracelet styled on a dark background" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/himalayan-clear-quartz-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">02 · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:#DDE4E6"></span>02 · Standard</div>
           <h3>Himalayan Clear Quartz</h3>
           <div class="p-theme">Clear quartz with natural inclusions</div>
         </article>
         <article class="p-card" id="white-labradorite" data-stone="white-labradorite" tabindex="0" role="button" aria-label="View White Labradorite details">
           <div class="p-media"><img src="../photos/standard/white-labradorite-1.webp" alt="White labradorite bracelet styled on a dark background" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/white-labradorite-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">03 · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:#C9D2D8"></span>03 · Standard</div>
           <h3>White Labradorite</h3>
           <div class="p-theme">Pale stone with a soft blue sheen</div>
         </article>
         <article class="p-card" id="smoky-quartz" data-stone="smoky-quartz" tabindex="0" role="button" aria-label="View Smoky Quartz details">
           <div class="p-media"><img src="../photos/standard/smoky-quartz-1.webp" alt="Smoky quartz bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/smoky-quartz-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">04 · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:#8B7563"></span>04 · Standard</div>
           <h3>Smoky Quartz</h3>
           <div class="p-theme">Warm brown-grey and transparent</div>
         </article>
         <article class="p-card" id="amethyst" data-stone="amethyst" tabindex="0" role="button" aria-label="View Amethyst details">
           <div class="p-media"><img src="../photos/standard/amethyst-1.webp" alt="Amethyst bracelet styled on a light background" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/amethyst-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">05 · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:#7B4FA0"></span>05 · Standard</div>
           <h3>Amethyst</h3>
           <div class="p-theme">Deep violet, classic and vivid</div>
         </article>
         <article class="p-card" id="rose-quartz" data-stone="rose-quartz" tabindex="0" role="button" aria-label="View Rose Quartz details">
           <div class="p-media"><img src="../photos/standard/rose-quartz-1.webp" alt="Rose quartz bracelet styled on a dark background" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/rose-quartz-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">06 · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:#E6A7B7"></span>06 · Standard</div>
           <h3>Rose Quartz</h3>
           <div class="p-theme">Soft pink and translucent</div>
         </article>
         <article class="p-card" id="strawberry-quartz" data-stone="strawberry-quartz" tabindex="0" role="button" aria-label="View Strawberry Quartz details">
           <div class="p-media"><img src="../photos/standard/strawberry-quartz-1.webp" alt="Strawberry quartz bracelet styled on a light background" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/strawberry-quartz-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">07 · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:#C65A52"></span>07 · Standard</div>
           <h3>Strawberry Quartz</h3>
           <div class="p-theme">Red-orange with berry-like inclusions</div>
         </article>
         <article class="p-card" id="citrine" data-stone="citrine" tabindex="0" role="button" aria-label="View Citrine details">
           <div class="p-media"><img src="../photos/standard/citrine-1.webp" alt="Citrine bracelet styled on a dark background" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/citrine-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">08 · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:#D9A441"></span>08 · Standard</div>
           <h3>Citrine</h3>
           <div class="p-theme">Honey yellow and warm</div>
         </article>
         <article class="p-card" id="aquamarine" data-stone="aquamarine" tabindex="0" role="button" aria-label="View Aquamarine details">
           <div class="p-media"><img src="../photos/standard/aquamarine-1.webp" alt="Aquamarine bracelet styled on a dark background" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/aquamarine-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">09 · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:#6FA9C9"></span>09 · Standard</div>
           <h3>Aquamarine</h3>
           <div class="p-theme">Sky blue and clear</div>
         </article>
@@ -426,6 +481,25 @@
     </div>
   </div>
 </div>
+
+<section class="more-collections" aria-label="Explore more collections">
+  <div class="wrap">
+    <div class="more-head">
+      <div class="eyebrow">More from Donghai</div>
+      <h2>Explore the other collections</h2>
+    </div>
+    <div class="more-grid">
+      <a class="more-card" href="../zodiac/">
+        <img src="../photos/zodiac/warm-05.webp" alt="Leo crystal bracelet from the Zodiac collection, styled in warm light" loading="lazy" decoding="async" width="500" height="625">
+        <div class="more-copy"><div class="k">Zodiac Collection · 12 designs</div><h3>Twelve signs, four elements</h3><span>A bracelet, a story and a gift note for every sign →</span></div>
+      </a>
+      <a class="more-card" href="../designs/">
+        <img src="../photos/new/golden-1.webp" alt="Golden Ripple crystal bracelet from the new designs collection" loading="lazy" decoding="async" width="800" height="800">
+        <div class="more-copy"><div class="k">New designs · 7 styles</div><h3>Beyond the zodiac</h3><span>Seven new bracelets from our Donghai workshop →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
 <div class="wholesale" id="wholesale">
   <div class="wrap wh-grid">
@@ -559,15 +633,29 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div><b>Donghai Gems</b> · Jun Cheng International · Lianyungang, Jiangsu</div>
-    <div class="foot-links">
-      <a href="../">Home</a>
-      <a href="../zodiac/">Zodiac collection</a>
-      <a href="../standard/">Standard styles</a>
-      <a href="#wholesale">Wholesale</a>
-      <a href="#contact">Contact</a>
-      <a href="#top">Back to top ↑</a>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-logo" href="../">Donghai Gems<i>✦</i></a>
+        <p>Crystal bracelets from Donghai, Jiangsu — zodiac stories, single-stone classics and new designs.</p>
+        <div class="foot-meta">Jun Cheng International · Lianyungang, Jiangsu</div>
+      </div>
+      <div class="foot-col">
+        <b>Collections</b>
+        <a href="../zodiac/">Zodiac Collection</a>
+        <a href="../standard/">Standard styles</a>
+        <a href="../designs/">New designs</a>
+      </div>
+      <div class="foot-col">
+        <b>Wholesale</b>
+        <a href="#wholesale">Wholesale terms</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:hello@donghaigems.com">hello@donghaigems.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
       <span>© 2026 Donghai Gems · donghaigems.com</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
@@ -583,7 +671,7 @@
 <a class="to-top" id="toTop" href="#top" aria-label="Back to top">↑</a>
 
 <script>
-const STONES = [{"id": "clear-quartz", "no": "01", "name": "Clear Quartz", "stone": "Clear quartz", "theme": "Clean, glassy and endlessly wearable", "desc": "Clear quartz beads with a bright, transparent finish — the simplest bracelet in the collection and easy to layer with colour.", "images": [{"src": "../photos/standard/clear-quartz-1.webp", "alt": "Clear quartz bracelet styled on a dark background"}, {"src": "../photos/standard/clear-quartz-2.webp", "alt": "Clear quartz bracelet from a second angle"}, {"src": "../photos/standard/clear-quartz-3.webp", "alt": "Clear quartz bracelet from a third angle"}, {"src": "../photos/standard/clear-quartz-white.webp", "alt": "Clear quartz bracelet on a white background"}]}, {"id": "himalayan-clear-quartz", "no": "02", "name": "Himalayan Clear Quartz", "stone": "Clear quartz (Himalayan material)", "theme": "Clear quartz with natural inclusions", "desc": "Clear quartz in Himalayan material, with fine natural inclusions that catch the light.", "images": [{"src": "../photos/standard/himalayan-clear-quartz-1.webp", "alt": "Himalayan clear quartz bracelet styled on a dark background"}, {"src": "../photos/standard/himalayan-clear-quartz-2.webp", "alt": "Himalayan clear quartz bracelet from a second angle"}, {"src": "../photos/standard/himalayan-clear-quartz-3.webp", "alt": "Himalayan clear quartz bracelet from a third angle"}, {"src": "../photos/standard/himalayan-clear-quartz-white.webp", "alt": "Himalayan clear quartz bracelet on a white background"}]}, {"id": "white-labradorite", "no": "03", "name": "White Labradorite", "stone": "White labradorite", "theme": "Pale stone with a soft blue sheen", "desc": "Pale labradorite beads that flash a soft blue shimmer as the light moves.", "images": [{"src": "../photos/standard/white-labradorite-1.webp", "alt": "White labradorite bracelet styled on a dark background"}, {"src": "../photos/standard/white-labradorite-2.webp", "alt": "White labradorite bracelet from a second angle"}, {"src": "../photos/standard/white-labradorite-3.webp", "alt": "White labradorite bracelet from a third angle"}, {"src": "../photos/standard/white-labradorite-white.webp", "alt": "White labradorite bracelet on a white background"}]}, {"id": "smoky-quartz", "no": "04", "name": "Smoky Quartz", "stone": "Smoky quartz", "theme": "Warm brown-grey and transparent", "desc": "Transparent smoky quartz in warm brown-grey tones, smooth and understated.", "images": [{"src": "../photos/standard/smoky-quartz-1.webp", "alt": "Smoky quartz bracelet styled in warm light"}, {"src": "../photos/standard/smoky-quartz-2.webp", "alt": "Smoky quartz bracelet from a second angle"}, {"src": "../photos/standard/smoky-quartz-3.webp", "alt": "Smoky quartz bracelet from a third angle"}, {"src": "../photos/standard/smoky-quartz-white.webp", "alt": "Smoky quartz bracelet on a white background"}]}, {"id": "amethyst", "no": "05", "name": "Amethyst", "stone": "Amethyst", "theme": "Deep violet, classic and vivid", "desc": "Deep violet amethyst beads with a rich, saturated colour.", "images": [{"src": "../photos/standard/amethyst-1.webp", "alt": "Amethyst bracelet styled on a light background"}, {"src": "../photos/standard/amethyst-2.webp", "alt": "Amethyst bracelet from a second angle"}, {"src": "../photos/standard/amethyst-3.webp", "alt": "Amethyst bracelet from a third angle"}, {"src": "../photos/standard/amethyst-white.webp", "alt": "Amethyst bracelet on a white background"}]}, {"id": "rose-quartz", "no": "06", "name": "Rose Quartz", "stone": "Rose quartz", "theme": "Soft pink and translucent", "desc": "Soft pink rose quartz with a gentle translucent glow.", "images": [{"src": "../photos/standard/rose-quartz-1.webp", "alt": "Rose quartz bracelet styled on a dark background"}, {"src": "../photos/standard/rose-quartz-2.webp", "alt": "Rose quartz bracelet flat lay from above"}, {"src": "../photos/standard/rose-quartz-3.webp", "alt": "Rose quartz bracelet flat lay from a second angle"}, {"src": "../photos/standard/rose-quartz-white.webp", "alt": "Rose quartz bracelet on a white background"}]}, {"id": "strawberry-quartz", "no": "07", "name": "Strawberry Quartz", "stone": "Strawberry quartz", "theme": "Red-orange with berry-like inclusions", "desc": "Red-orange beads with small natural inclusions that look like strawberry seeds.", "images": [{"src": "../photos/standard/strawberry-quartz-1.webp", "alt": "Strawberry quartz bracelet styled on a light background"}, {"src": "../photos/standard/strawberry-quartz-2.webp", "alt": "Strawberry quartz bracelet from a second angle"}, {"src": "../photos/standard/strawberry-quartz-3.webp", "alt": "Strawberry quartz bracelet from a third angle"}, {"src": "../photos/standard/strawberry-quartz-white.webp", "alt": "Strawberry quartz bracelet on a white background"}]}, {"id": "citrine", "no": "08", "name": "Citrine", "stone": "Citrine (yellow quartz)", "theme": "Honey yellow and warm", "desc": "Honey-yellow citrine with a warm golden tone and clear translucency.", "images": [{"src": "../photos/standard/citrine-1.webp", "alt": "Citrine bracelet styled on a dark background"}, {"src": "../photos/standard/citrine-2.webp", "alt": "Citrine bracelet from a second angle"}, {"src": "../photos/standard/citrine-white.webp", "alt": "Citrine bracelet on a white background"}]}, {"id": "aquamarine", "no": "09", "name": "Aquamarine", "stone": "Aquamarine", "theme": "Sky blue and clear", "desc": "Sky-blue aquamarine beads, clear and cool.", "images": [{"src": "../photos/standard/aquamarine-1.webp", "alt": "Aquamarine bracelet styled on a dark background"}, {"src": "../photos/standard/aquamarine-2.webp", "alt": "Aquamarine bracelet from a second angle"}, {"src": "../photos/standard/aquamarine-3.webp", "alt": "Aquamarine bracelet from a third angle"}, {"src": "../photos/standard/aquamarine-white.webp", "alt": "Aquamarine bracelet on a white background"}]}];
+const STONES = [{"id": "clear-quartz", "no": "01", "name": "Clear Quartz", "stone": "Clear quartz", "dot": "#E7E2D8", "theme": "Clean, glassy and endlessly wearable", "desc": "Clear quartz beads with a bright, transparent finish — the simplest bracelet in the collection and easy to layer with colour.", "images": [{"src": "../photos/standard/clear-quartz-1.webp", "alt": "Clear quartz bracelet styled on a dark background"}, {"src": "../photos/standard/clear-quartz-2.webp", "alt": "Clear quartz bracelet from a second angle"}, {"src": "../photos/standard/clear-quartz-3.webp", "alt": "Clear quartz bracelet from a third angle"}, {"src": "../photos/standard/clear-quartz-white.webp", "alt": "Clear quartz bracelet on a white background"}]}, {"id": "himalayan-clear-quartz", "no": "02", "name": "Himalayan Clear Quartz", "stone": "Clear quartz (Himalayan material)", "dot": "#DDE4E6", "theme": "Clear quartz with natural inclusions", "desc": "Clear quartz in Himalayan material, with fine natural inclusions that catch the light.", "images": [{"src": "../photos/standard/himalayan-clear-quartz-1.webp", "alt": "Himalayan clear quartz bracelet styled on a dark background"}, {"src": "../photos/standard/himalayan-clear-quartz-2.webp", "alt": "Himalayan clear quartz bracelet from a second angle"}, {"src": "../photos/standard/himalayan-clear-quartz-3.webp", "alt": "Himalayan clear quartz bracelet from a third angle"}, {"src": "../photos/standard/himalayan-clear-quartz-white.webp", "alt": "Himalayan clear quartz bracelet on a white background"}]}, {"id": "white-labradorite", "no": "03", "name": "White Labradorite", "stone": "White labradorite", "dot": "#C9D2D8", "theme": "Pale stone with a soft blue sheen", "desc": "Pale labradorite beads that flash a soft blue shimmer as the light moves.", "images": [{"src": "../photos/standard/white-labradorite-1.webp", "alt": "White labradorite bracelet styled on a dark background"}, {"src": "../photos/standard/white-labradorite-2.webp", "alt": "White labradorite bracelet from a second angle"}, {"src": "../photos/standard/white-labradorite-3.webp", "alt": "White labradorite bracelet from a third angle"}, {"src": "../photos/standard/white-labradorite-white.webp", "alt": "White labradorite bracelet on a white background"}]}, {"id": "smoky-quartz", "no": "04", "name": "Smoky Quartz", "stone": "Smoky quartz", "dot": "#8B7563", "theme": "Warm brown-grey and transparent", "desc": "Transparent smoky quartz in warm brown-grey tones, smooth and understated.", "images": [{"src": "../photos/standard/smoky-quartz-1.webp", "alt": "Smoky quartz bracelet styled in warm light"}, {"src": "../photos/standard/smoky-quartz-2.webp", "alt": "Smoky quartz bracelet from a second angle"}, {"src": "../photos/standard/smoky-quartz-3.webp", "alt": "Smoky quartz bracelet from a third angle"}, {"src": "../photos/standard/smoky-quartz-white.webp", "alt": "Smoky quartz bracelet on a white background"}]}, {"id": "amethyst", "no": "05", "name": "Amethyst", "stone": "Amethyst", "dot": "#7B4FA0", "theme": "Deep violet, classic and vivid", "desc": "Deep violet amethyst beads with a rich, saturated colour.", "images": [{"src": "../photos/standard/amethyst-1.webp", "alt": "Amethyst bracelet styled on a light background"}, {"src": "../photos/standard/amethyst-2.webp", "alt": "Amethyst bracelet from a second angle"}, {"src": "../photos/standard/amethyst-3.webp", "alt": "Amethyst bracelet from a third angle"}, {"src": "../photos/standard/amethyst-white.webp", "alt": "Amethyst bracelet on a white background"}]}, {"id": "rose-quartz", "no": "06", "name": "Rose Quartz", "stone": "Rose quartz", "dot": "#E6A7B7", "theme": "Soft pink and translucent", "desc": "Soft pink rose quartz with a gentle translucent glow.", "images": [{"src": "../photos/standard/rose-quartz-1.webp", "alt": "Rose quartz bracelet styled on a dark background"}, {"src": "../photos/standard/rose-quartz-2.webp", "alt": "Rose quartz bracelet flat lay from above"}, {"src": "../photos/standard/rose-quartz-3.webp", "alt": "Rose quartz bracelet flat lay from a second angle"}, {"src": "../photos/standard/rose-quartz-white.webp", "alt": "Rose quartz bracelet on a white background"}]}, {"id": "strawberry-quartz", "no": "07", "name": "Strawberry Quartz", "stone": "Strawberry quartz", "dot": "#C65A52", "theme": "Red-orange with berry-like inclusions", "desc": "Red-orange beads with small natural inclusions that look like strawberry seeds.", "images": [{"src": "../photos/standard/strawberry-quartz-1.webp", "alt": "Strawberry quartz bracelet styled on a light background"}, {"src": "../photos/standard/strawberry-quartz-2.webp", "alt": "Strawberry quartz bracelet from a second angle"}, {"src": "../photos/standard/strawberry-quartz-3.webp", "alt": "Strawberry quartz bracelet from a third angle"}, {"src": "../photos/standard/strawberry-quartz-white.webp", "alt": "Strawberry quartz bracelet on a white background"}]}, {"id": "citrine", "no": "08", "name": "Citrine", "stone": "Citrine (yellow quartz)", "dot": "#D9A441", "theme": "Honey yellow and warm", "desc": "Honey-yellow citrine with a warm golden tone and clear translucency.", "images": [{"src": "../photos/standard/citrine-1.webp", "alt": "Citrine bracelet styled on a dark background"}, {"src": "../photos/standard/citrine-2.webp", "alt": "Citrine bracelet from a second angle"}, {"src": "../photos/standard/citrine-white.webp", "alt": "Citrine bracelet on a white background"}]}, {"id": "aquamarine", "no": "09", "name": "Aquamarine", "stone": "Aquamarine", "dot": "#6FA9C9", "theme": "Sky blue and clear", "desc": "Sky-blue aquamarine beads, clear and cool.", "images": [{"src": "../photos/standard/aquamarine-1.webp", "alt": "Aquamarine bracelet styled on a dark background"}, {"src": "../photos/standard/aquamarine-2.webp", "alt": "Aquamarine bracelet from a second angle"}, {"src": "../photos/standard/aquamarine-3.webp", "alt": "Aquamarine bracelet from a third angle"}, {"src": "../photos/standard/aquamarine-white.webp", "alt": "Aquamarine bracelet on a white background"}]}];
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const byId = id => STONES.find(s => s.id === id);
@@ -617,7 +705,7 @@ function openDetail(id) {
       </div>
     </div>
     <div class="detail-body">
-      <div class="eyebrow">Standard style · ${s.no}</div>
+      <div class="eyebrow"><span class="stone-dot" style="background:${s.dot}"></span>Standard style · ${s.no}</div>
       <h2 id="detailTitle">${s.name}</h2>
       <div class="theme">${s.theme}</div>
       <p class="story">${s.desc}</p>
@@ -693,6 +781,17 @@ document.addEventListener('keydown', e => {
   const open = $$('.modal').find(m => !m.hidden);
   if (!open) return;
   if (e.key === 'Escape') { closeModal(open); return; }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const btns = $$('#detailContent .detail-thumbs button');
+    if (!btns.length) return;
+    const idx = btns.findIndex(b => b.classList.contains('active'));
+    if (idx === -1) return;
+    e.preventDefault();
+    const next = (idx + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length;
+    btns[next].click();
+    btns[next].focus();
+    return;
+  }
   if (e.key !== 'Tab') return;
   const items = $$('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])', open).filter(el => el.offsetParent !== null);
   if (!items.length) return;

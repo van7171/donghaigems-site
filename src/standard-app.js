@@ -32,7 +32,7 @@ function openDetail(id) {
       </div>
     </div>
     <div class="detail-body">
-      <div class="eyebrow">Standard style · ${s.no}</div>
+      <div class="eyebrow"><span class="stone-dot" style="background:${s.dot}"></span>Standard style · ${s.no}</div>
       <h2 id="detailTitle">${s.name}</h2>
       <div class="theme">${s.theme}</div>
       <p class="story">${s.desc}</p>
@@ -108,6 +108,17 @@ document.addEventListener('keydown', e => {
   const open = $$('.modal').find(m => !m.hidden);
   if (!open) return;
   if (e.key === 'Escape') { closeModal(open); return; }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const btns = $$('#detailContent .detail-thumbs button');
+    if (!btns.length) return;
+    const idx = btns.findIndex(b => b.classList.contains('active'));
+    if (idx === -1) return;
+    e.preventDefault();
+    const next = (idx + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length;
+    btns[next].click();
+    btns[next].focus();
+    return;
+  }
   if (e.key !== 'Tab') return;
   const items = $$('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])', open).filter(el => el.offsetParent !== null);
   if (!items.length) return;

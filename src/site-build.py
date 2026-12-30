@@ -224,7 +224,7 @@ for s in STANDARD_STYLES:
     white = f"photos/standard/{s['id']}-white.webp"
     std_tiles_html.append(f'''<a class="std-tile" href="standard/#{s['id']}">
         <div class="std-media"><img class="std-main" src="{main}" alt="{s['name']} crystal bracelet" loading="lazy" decoding="async" width="400" height="400"><img class="std-white" src="{white}" alt="" loading="lazy" decoding="async" width="400" height="400"><span class="std-view">View details →</span></div>
-        <div class="std-meta">{s['no']} · Single stone</div>
+        <div class="std-meta"><span class="stone-dot" style="background:{s['dot']}"></span>{s['no']} · Single stone</div>
         <h3>{s['name']}</h3>
         <div class="std-theme">{s['theme']}</div>
       </a>''')
@@ -257,6 +257,7 @@ for i, d in enumerate(DESIGNS):
         thumbs.append(f'<button type="button"{active} data-src="../photos/new/{fn}" data-alt="{alt}"><img src="../photos/new/{fn}" alt="" width="64" height="64" loading="lazy"></button>')
     specs = '\n'.join(f'          <li>{x}</li>' for x in d['specs'])
     caption = f'\n        <p class="dz-caption">{d["caption"]}</p>' if d.get('caption') else ''
+    dots = ''.join(f'<i style="background:{c}"></i>' for c in d['dots'])
     note = f'Interested in {d["name"]}. Please send prices and lead time.'
     designs_rows_html.append(f'''<div class="dz-row{flip}" id="{d['id']}">
       <div class="dz-gallery" data-gallery>
@@ -266,7 +267,7 @@ for i, d in enumerate(DESIGNS):
         </div>{caption}
       </div>
       <div class="dz-body">
-        <div class="dz-meta">{d['no']} · {d['cn']}</div>
+        <div class="dz-meta"><span class="dz-dots" aria-hidden="true">{dots}</span>{d['no']} · {d['cn']}</div>
         <h3>{d['name']}</h3>
         <div class="dz-theme">{d['theme']}</div>
         <p class="dz-story">{d['story']}</p>
@@ -343,7 +344,7 @@ for s in STANDARD_STYLES:
     main = imgs[0]
     std_cards_html.append(f'''<article class="p-card" id="{s['id']}" data-stone="{s['id']}" tabindex="0" role="button" aria-label="View {s['name']} details">
           <div class="p-media"><img src="{main['src']}" alt="{main['alt']}" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/{s['id']}-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
-          <div class="p-dates">{s['no']} · Standard</div>
+          <div class="p-dates"><span class="stone-dot" style="background:{s['dot']}"></span>{s['no']} · Standard</div>
           <h3>{s['name']}</h3>
           <div class="p-theme">{s['theme']}</div>
         </article>''')
@@ -352,6 +353,7 @@ for s in STANDARD_STYLES:
         'no': s['no'],
         'name': s['name'],
         'stone': s['stone'],
+        'dot': s['dot'],
         'theme': s['theme'],
         'desc': s['desc'],
         'images': imgs,
