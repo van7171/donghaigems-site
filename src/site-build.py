@@ -225,3 +225,58 @@ assert '__FEATURED__' not in home_html and '__SIGNINDEX__' not in home_html and 
 with open(os.path.join(REPO, 'index.html'), 'w', encoding='utf-8') as f:
     f.write(home_html)
 print('wrote index.html', len(home_html), 'chars')
+
+
+# ---------- new designs page ----------
+designs_meta = [
+    ('blossom', 'Blossom Hour'),
+    ('golden', 'Golden Ripple'),
+    ('bubble', 'Bubble Quartz'),
+]
+designs_jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            'name': 'Donghai Gems',
+            'url': 'https://donghaigems.com/',
+            'email': 'hello@donghaigems.com',
+            'description': 'Wholesale crystal bracelets from Donghai, Jiangsu, China.',
+            'address': {
+                '@type': 'PostalAddress',
+                'addressLocality': 'Lianyungang',
+                'addressRegion': 'Jiangsu',
+                'addressCountry': 'CN',
+            },
+        },
+        {
+            '@type': 'CollectionPage',
+            'name': 'New Designs',
+            'url': 'https://donghaigems.com/designs/',
+            'description': 'Three new crystal bracelet designs from Donghai: Blossom Hour, Golden Ripple and Bubble Quartz.',
+            'isPartOf': {'@type': 'WebSite', 'name': 'Donghai Gems', 'url': 'https://donghaigems.com/'},
+            'mainEntity': {
+                '@type': 'ItemList',
+                'numberOfItems': len(designs_meta),
+                'itemListElement': [
+                    {
+                        '@type': 'ListItem',
+                        'position': i + 1,
+                        'name': f'{name} Crystal Bracelet',
+                        'url': f'https://donghaigems.com/designs/#{did}',
+                    }
+                    for i, (did, name) in enumerate(designs_meta)
+                ],
+            },
+        },
+    ],
+}
+
+designs_html = read('designs.template.html')
+designs_html = designs_html.replace('__JSONLD__', json.dumps(designs_jsonld, ensure_ascii=False))
+designs_html = designs_html.replace('/*__APP__*/', read('designs-app.js'))
+assert '__JSONLD__' not in designs_html and '/*__APP__*/' not in designs_html
+os.makedirs(os.path.join(REPO, 'designs'), exist_ok=True)
+with open(os.path.join(REPO, 'designs', 'index.html'), 'w', encoding='utf-8') as f:
+    f.write(designs_html)
+print('wrote designs/index.html', len(designs_html), 'chars')

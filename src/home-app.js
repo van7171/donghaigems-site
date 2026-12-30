@@ -68,9 +68,7 @@ document.addEventListener('click', function (e) {
   if (ask.tagName === 'A') e.preventDefault();
   if (f.sign) f.sign.value = name;
   if (f.note) {
-    var line = name === 'New designs'
-      ? 'Interested in the new designs: Blossom Hour, Golden Ripple, Bubble Quartz.'
-      : 'Interested in ' + name + '.';
+    var line = ask.getAttribute('data-note') || ('Interested in ' + name + '.');
     if (!f.note.value.trim()) f.note.value = line;
     else if (f.note.value.indexOf(name) === -1) f.note.value += '\n' + line;
   }

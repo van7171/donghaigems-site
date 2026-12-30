@@ -124,6 +124,24 @@ $$('.el .signs a').forEach(a => {
 });
 
 document.addEventListener('click', e => {
+  const ask = e.target.closest('[data-ask]');
+  if (!ask || ask.closest('#detailContent')) return;
+  const name = ask.getAttribute('data-ask');
+  const f = $('#inquiry');
+  if (!f) return;
+  if (ask.tagName === 'A') e.preventDefault();
+  if (f.sign) f.sign.value = name;
+  if (f.note) {
+    const line = ask.getAttribute('data-note') || `Interested in ${name}.`;
+    if (!f.note.value.trim()) f.note.value = line;
+    else if (!f.note.value.includes(name)) f.note.value += '\n' + line;
+  }
+  const contact = $('#contact');
+  if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => { const store = $('#f-store'); if (store) store.focus({ preventScroll: true }); }, 450);
+});
+
+document.addEventListener('click', e => {
   const closer = e.target.closest('[data-close-modal]');
   if (closer) {
     const modal = closer.closest('.modal');

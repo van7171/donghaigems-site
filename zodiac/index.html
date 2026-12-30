@@ -212,6 +212,7 @@
   .foot a{color:rgba(247,239,226,.78)}
   .foot a:hover{color:#F7EFE2}
   .foot b{font-family:var(--serif);font-weight:400;color:#F7EFE2;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+  .foot .foot-links{display:flex;gap:16px;flex-wrap:wrap}
 
   /* detail modal */
   .modal{position:fixed;inset:0;z-index:2500;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -267,11 +268,14 @@
     .detail-body{padding:24px 20px 24px}
     .detail-body h2{font-size:32px}
   }
+  @media(max-width:780px){
+    header nav a:not(.nav-cta){display:none}
+  }
   @media(max-width:720px){
     .wrap{padding:0 18px}
     .bar{height:62px}
     nav{gap:14px}
-    nav a:not(.nav-cta){display:none}
+    header nav a:not(.nav-cta){display:none}
     .brand{font-size:17px;letter-spacing:.15em}
     .nav-cta{white-space:nowrap;font-size:12px;padding:7px 10px}
     .collection{padding:60px 0 56px}
@@ -316,9 +320,10 @@
     <nav aria-label="Main">
       <a href="#collection">Collection</a>
       <a href="#elements">Elements</a>
+      <a href="../designs/">New designs</a>
       <a href="#wholesale">Wholesale</a>
       <a href="#contact">Contact</a>
-      <a class="nav-cta" href="mailto:hello@donghaigems.com?subject=Zodiac%20catalogue%20request">Request the catalogue</a>
+      <a class="nav-cta" href="#contact" data-ask="Zodiac catalogue" data-note="Please send the English Zodiac catalogue.">Request the catalogue</a>
     </nav>
   </div>
 </header>
@@ -331,7 +336,7 @@
     <p class="lede">Zodiac Crystal Bracelets — warm-light photography, an English story and a gift note for each sign. Made in Donghai, Jiangsu. Wholesale from 30 pieces.</p>
     <div class="actions">
       <a class="btn" href="#collection">Explore the collection</a>
-      <a class="link" href="mailto:hello@donghaigems.com?subject=Wholesale%20sheet%20request">Request the wholesale sheet</a>
+      <a class="link" href="#contact" data-ask="Wholesale sheet" data-note="Please send the wholesale sheet.">Request the wholesale sheet</a>
     </div>
     <div class="micro">Full English catalogue · 13 pages · 12 designs</div>
   </div>
@@ -482,8 +487,8 @@
     <h2>The full collection, in one PDF</h2>
     <p>Thirteen pages, English. Four elements, twelve designs — ready to send to your buying team or keep at the counter.</p>
     <div class="cat-actions">
-      <a class="btn-gold" href="mailto:hello@donghaigems.com?subject=Zodiac%20catalogue%20request">Request the English catalogue</a>
-      <a class="btn-outline" href="mailto:hello@donghaigems.com?subject=Zodiac%20sign%20sheets">Ask for individual sign sheets</a>
+      <a class="btn-gold" href="#contact" data-ask="Zodiac catalogue" data-note="Please send the English Zodiac catalogue.">Request the English catalogue</a>
+      <a class="btn-outline" href="#contact" data-ask="Zodiac sign sheets" data-note="Please send individual sign sheets.">Ask for individual sign sheets</a>
     </div>
     <small>Individual English sign sheets are available for every design.</small>
   </div>
@@ -508,7 +513,7 @@
       <h3>Start with the sample pack</h3>
       <p>Twelve bracelets, shipping and duty included. Keep them, photograph them, put them on the shelf — the cost comes off your first order.</p>
       <div class="price">Price on request<small>credited to your first order</small></div>
-      <a class="btn" href="mailto:hello@donghaigems.com?subject=Sample%20pack">Order the sample pack</a>
+      <button type="button" class="btn" data-ask="Sample pack" data-note="I'd like to order the sample pack.">Order the sample pack</button>
     </div>
   </div>
 </div>
@@ -627,8 +632,15 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div><b>Donghai Gems</b> · Jun Cheng International</div>
-    <div><a href="#top">Back to top ↑</a> · © 2026 Donghai Gems · donghaigems.com</div>
+    <div><b>Donghai Gems</b> · Jun Cheng International · Lianyungang, Jiangsu</div>
+    <div class="foot-links">
+      <a href="../">Home</a>
+      <a href="../designs/">New designs</a>
+      <a href="#wholesale">Wholesale</a>
+      <a href="#contact">Contact</a>
+      <a href="#top">Back to top ↑</a>
+      <span>© 2026 Donghai Gems · donghaigems.com</span>
+    </div>
   </div>
 </footer>
 
@@ -767,6 +779,24 @@ $$('.filters .chip').forEach(chip => {
 
 $$('.el .signs a').forEach(a => {
   a.addEventListener('click', () => setFilter(a.dataset.el));
+});
+
+document.addEventListener('click', e => {
+  const ask = e.target.closest('[data-ask]');
+  if (!ask || ask.closest('#detailContent')) return;
+  const name = ask.getAttribute('data-ask');
+  const f = $('#inquiry');
+  if (!f) return;
+  if (ask.tagName === 'A') e.preventDefault();
+  if (f.sign) f.sign.value = name;
+  if (f.note) {
+    const line = ask.getAttribute('data-note') || `Interested in ${name}.`;
+    if (!f.note.value.trim()) f.note.value = line;
+    else if (!f.note.value.includes(name)) f.note.value += '\n' + line;
+  }
+  const contact = $('#contact');
+  if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => { const store = $('#f-store'); if (store) store.focus({ preventScroll: true }); }, 450);
 });
 
 document.addEventListener('click', e => {

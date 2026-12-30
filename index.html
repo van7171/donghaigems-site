@@ -197,7 +197,8 @@
   .nd-head p{margin:0;color:var(--body);font-size:16px;line-height:1.65}
   .nd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
   .nd-card{display:flex;flex-direction:column}
-  .nd-media{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#EADDCB;margin-bottom:18px;box-shadow:0 18px 40px -32px rgba(43,31,23,.45)}
+  .nd-media{display:block;position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#EADDCB;margin-bottom:18px;box-shadow:0 18px 40px -32px rgba(43,31,23,.45);color:inherit;text-decoration:none}
+  .nd-media:hover{text-decoration:none}
   .nd-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease,transform .7s ease}
   .nd-media .nd-alt{opacity:0}
   .nd-card:hover .nd-alt,.nd-card:focus-within .nd-alt{opacity:1}
@@ -206,12 +207,17 @@
   .nd-badge{position:absolute;top:12px;left:12px;z-index:2;background:rgba(250,245,236,.92);color:var(--accent-dark);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:5px 9px;border-radius:999px}
   .nd-meta{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .nd-card h3{font-family:var(--serif);font-size:27px;line-height:1.15;margin:6px 0 2px}
+  .nd-card h3 a{color:inherit;text-decoration:none}
+  .nd-card h3 a:hover{color:var(--accent);text-decoration:none}
   .nd-theme{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:16px;margin-bottom:10px}
   .nd-desc{color:var(--body);font-size:14.5px;line-height:1.65;margin:0 0 12px}
   .nd-stones{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 16px}
   .nd-stones b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:3px}
-  .nd-ask{align-self:flex-start;margin-top:auto;color:var(--accent);font-size:14px;font-weight:600;border-bottom:1px solid rgba(150,88,47,.35);padding-bottom:2px}
+  .nd-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:auto}
+  .nd-ask{color:var(--accent);font-size:14px;font-weight:600;border-bottom:1px solid rgba(150,88,47,.35);padding-bottom:2px}
   .nd-ask:hover{color:var(--accent-dark);border-bottom-color:var(--accent-dark);text-decoration:none}
+  .nd-more{font-size:13px;color:var(--muted);border-bottom:1px solid transparent;padding-bottom:2px}
+  .nd-more:hover{color:var(--accent);border-bottom-color:rgba(150,88,47,.35);text-decoration:none}
   .nd-cta{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:38px}
   .nd-cta .micro{margin-top:0}
 
@@ -227,13 +233,13 @@
     .nd-grid{grid-template-columns:1fr;gap:38px;max-width:500px;margin:0 auto}
   }
   @media(max-width:780px){
-    nav a:not(.nav-cta){display:none}
+    header nav a:not(.nav-cta){display:none}
   }
   @media(max-width:720px){
     .wrap{padding:0 18px}
     .bar{height:62px}
     nav{gap:14px}
-    nav a:not(.nav-cta){display:none}
+    header nav a:not(.nav-cta){display:none}
     .brand{font-size:17px;letter-spacing:.15em}
     .nav-cta{white-space:nowrap;font-size:12px;padding:7px 10px}
     .strip .wrap{grid-template-columns:1fr 1fr}
@@ -279,11 +285,11 @@
     <a class="brand" href="./">Donghai Gems<i>✦</i></a>
     <nav aria-label="Main">
       <a href="zodiac/">Zodiac Collection</a>
-      <a href="#new-designs">New designs</a>
+      <a href="designs/">New designs</a>
       <a href="#wholesale">Wholesale</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <a class="nav-cta" href="mailto:hello@donghaigems.com?subject=Wholesale%20sheet%20request">Request the sheet</a>
+      <a class="nav-cta" href="#contact" data-ask="Wholesale sheet" data-note="Please send the wholesale sheet.">Request the sheet</a>
     </nav>
   </div>
 </header>
@@ -295,7 +301,7 @@
     <p class="lede">We work with one family workshop in Donghai and ship to US stores from 30 pieces per design. Natural stone; any dye or treatment is written on the packing list.</p>
     <div class="actions">
       <a class="btn" href="zodiac/">Explore the Zodiac collection</a>
-      <a class="link" href="mailto:hello@donghaigems.com?subject=Wholesale%20sheet%20request">Request the wholesale sheet</a>
+      <a class="link" href="#contact" data-ask="Wholesale sheet" data-note="Please send the wholesale sheet.">Request the wholesale sheet</a>
     </div>
     <div class="micro">Replies within one business day, US hours · No catalogue spam</div>
   </div>
@@ -374,47 +380,47 @@
     </div>
     <div class="nd-grid">
       <article class="nd-card">
-        <div class="nd-media">
+        <a class="nd-media" href="designs/#blossom" aria-label="View Blossom Hour photos and specs">
           <img class="nd-main" src="photos/new/blossom-1.webp" alt="Blossom Hour crystal bracelet with amethyst, yellow quartz and clear quartz, styled in warm light" width="800" height="800" loading="lazy" decoding="async">
           <img class="nd-alt" src="photos/new/blossom-2.webp" alt="Blossom Hour crystal bracelet from a second angle" width="800" height="800" loading="lazy" decoding="async">
           <span class="nd-badge">New</span>
-        </div>
+        </a>
         <div class="nd-meta">01 · 繁锦归时</div>
-        <h3>Blossom Hour</h3>
+        <h3><a href="designs/#blossom">Blossom Hour</a></h3>
         <div class="nd-theme">Lavender, honey and clear quartz</div>
         <p class="nd-desc">Deep Uruguay amethyst and soft lavender sit beside honey-yellow quartz, clear quartz and black-gold super seven. A slim clear quartz ring spacer marks the centre — like late-summer light caught in glass.</p>
         <p class="nd-stones"><b>Stones · approximate</b>Uruguay amethyst, light amethyst, yellow quartz, clear quartz, black-gold super seven — approx. 6–7 mm; clear quartz ring spacer, 3 mm.</p>
-        <a class="nd-ask" href="#contact" data-ask="Blossom Hour">Ask about this design →</a>
+        <div class="nd-links"><a class="nd-ask" href="#contact" data-ask="Blossom Hour">Ask about this design →</a><a class="nd-more" href="designs/#blossom">Photos &amp; specs →</a></div>
       </article>
       <article class="nd-card">
-        <div class="nd-media">
+        <a class="nd-media" href="designs/#golden" aria-label="View Golden Ripple photos and specs">
           <img class="nd-main" src="photos/new/golden-1.webp" alt="Golden Ripple mixed-stone bracelet with yellow quartz, golden rutilated quartz and red hematoid quartz, styled in warm light" width="800" height="800" loading="lazy" decoding="async">
           <img class="nd-alt" src="photos/new/golden-2.webp" alt="Golden Ripple mixed-stone bracelet from a second angle" width="800" height="800" loading="lazy" decoding="async">
           <span class="nd-badge">New</span>
-        </div>
+        </a>
         <div class="nd-meta">02 · 浮光跃金</div>
-        <h3>Golden Ripple</h3>
+        <h3><a href="designs/#golden">Golden Ripple</a></h3>
         <div class="nd-theme">Amber, honey and golden rutile</div>
         <p class="nd-desc">A warm, layered build of yellow quartz, golden rutilated quartz, red hematoid quartz and yellow fluorite, finished with a clear quartz freeform and a faceted yellow quartz double point. Honey, amber and gold shift as the light moves.</p>
         <p class="nd-stones"><b>Stones · approximate</b>Yellow quartz (double point, round, bean), golden rutilated quartz, red hematoid quartz, yellow fluorite, white &amp; yellow azeztulite, black-gold super seven, clear quartz — approx. 9–14 mm.</p>
-        <a class="nd-ask" href="#contact" data-ask="Golden Ripple">Ask about this design →</a>
+        <div class="nd-links"><a class="nd-ask" href="#contact" data-ask="Golden Ripple">Ask about this design →</a><a class="nd-more" href="designs/#golden">Photos &amp; specs →</a></div>
       </article>
       <article class="nd-card">
-        <div class="nd-media nd-duo">
+        <a class="nd-media nd-duo" href="designs/#bubble" aria-label="View Bubble Quartz photos and specs">
           <img class="nd-main" src="photos/new/bubble-aqua.webp" alt="Bubble Quartz bracelet with clear quartz beads and one aquamarine bead, silver-tone clasp and chain" width="800" height="800" loading="lazy" decoding="async">
           <img class="nd-inset" src="photos/new/bubble-rose.webp" alt="Bubble Quartz bracelet with one rose quartz bead" width="800" height="800" loading="lazy" decoding="async">
           <span class="nd-badge">New</span>
-        </div>
+        </a>
         <div class="nd-meta">03 · 白水晶基础款</div>
-        <h3>Bubble Quartz</h3>
+        <h3><a href="designs/#bubble">Bubble Quartz</a></h3>
         <div class="nd-theme">Aquamarine or rose quartz</div>
         <p class="nd-desc">Clear quartz round beads with a single aquamarine or rose quartz bead, finished with a silver-tone clasp and a fine chain. The simplest thing we make — clean, light and easy to layer.</p>
         <p class="nd-stones"><b>Stones · approximate</b>Clear quartz with one aquamarine or rose quartz bead; silver-tone clasp and chain. Bead size on request.</p>
-        <a class="nd-ask" href="#contact" data-ask="Bubble Quartz">Ask about this design →</a>
+        <div class="nd-links"><a class="nd-ask" href="#contact" data-ask="Bubble Quartz">Ask about this design →</a><a class="nd-more" href="designs/#bubble">Photos &amp; specs →</a></div>
       </article>
     </div>
     <div class="nd-cta">
-      <button type="button" class="btn" data-ask="New designs">Ask for the new-design sheet</button>
+      <button type="button" class="btn" data-ask="New designs" data-note="Interested in the new designs: Blossom Hour, Golden Ripple, Bubble Quartz.">Ask for the new-design sheet</button>
       <span class="micro">30 pieces per design · sample pack available</span>
     </div>
   </div>
@@ -439,7 +445,7 @@
       <h3>Start with the sample pack</h3>
       <p>Twelve bracelets, shipping and duty included. Keep them, photograph them, put them on the shelf — the cost comes off your first order.</p>
       <div class="price">Price on request<small>credited to your first order</small></div>
-      <a class="btn" href="mailto:hello@donghaigems.com?subject=Sample%20pack">Order the sample pack</a>
+      <button type="button" class="btn" data-ask="Sample pack" data-note="I'd like to order the sample pack.">Order the sample pack</button>
     </div>
   </div>
 </div>
@@ -565,7 +571,7 @@
     <div><b>Donghai Gems</b> · Jun Cheng International · Lianyungang, Jiangsu</div>
     <div class="foot-links">
       <a href="zodiac/">Zodiac collection</a>
-      <a href="#new-designs">New designs</a>
+      <a href="designs/">New designs</a>
       <a href="#wholesale">Wholesale</a>
       <a href="#contact">Contact</a>
       <a href="#top">Back to top ↑</a>
@@ -647,9 +653,7 @@ document.addEventListener('click', function (e) {
   if (ask.tagName === 'A') e.preventDefault();
   if (f.sign) f.sign.value = name;
   if (f.note) {
-    var line = name === 'New designs'
-      ? 'Interested in the new designs: Blossom Hour, Golden Ripple, Bubble Quartz.'
-      : 'Interested in ' + name + '.';
+    var line = ask.getAttribute('data-note') || ('Interested in ' + name + '.');
     if (!f.note.value.trim()) f.note.value = line;
     else if (f.note.value.indexOf(name) === -1) f.note.value += '\n' + line;
   }
