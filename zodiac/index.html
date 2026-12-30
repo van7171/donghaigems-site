@@ -27,7 +27,7 @@
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:radial-gradient(1100px 520px at 82% -8%, #F3E4CF 0%, rgba(243,228,207,0) 62%),var(--paper);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
   ::selection{background:var(--accent);color:var(--paper)}
   img{max-width:100%;display:block}
   button{font:inherit;cursor:pointer}
@@ -41,7 +41,8 @@
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
   [id]{scroll-margin-top:90px}
 
-  header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.92);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.92);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
+  header.scrolled{box-shadow:0 10px 26px -22px rgba(43,31,23,.55)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
   .brand{font-family:var(--serif);font-size:20px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--ink);display:inline-block;text-decoration:none}
   a.brand:hover{text-decoration:none;color:var(--ink)}
@@ -71,7 +72,7 @@
   .arch::after{content:"✦";position:absolute;top:16px;right:20px;color:#fff;font-size:18px;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.35);z-index:2}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   .hero>div:first-child{animation:rise .7s ease-out both}
-  .arch-card{position:absolute;left:-26px;bottom:26px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:15px 20px;max-width:250px;box-shadow:0 20px 44px -30px rgba(43,31,23,.55)}
+  .arch-card{position:absolute;z-index:3;left:-26px;bottom:26px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:15px 20px;max-width:250px;box-shadow:0 20px 44px -30px rgba(43,31,23,.55)}
   .arch-card .no{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .arch-card .name{font-family:var(--serif);font-size:24px;line-height:1.15;margin:2px 0 1px}
   .arch-card .theme{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:14.5px}
@@ -197,6 +198,9 @@
   .form-note{margin:0;font-size:13px;color:var(--accent-dark);background:#F4EADC;padding:10px 12px;border-radius:3px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .copy-btn{border:1px solid rgba(165,102,59,.45);background:transparent;color:var(--accent-dark);padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
   .copy-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;box-shadow:0 10px 26px -16px rgba(43,31,23,.5);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent);text-decoration:none}
   .form-ok{margin:0;font-size:13.5px;color:#2F5D3A;background:#EAF1E6;padding:11px 13px;border-radius:3px}
   .form input.hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
   .form button[type=submit]:disabled{opacity:.7;cursor:default}
@@ -283,6 +287,11 @@
     .facts{grid-template-columns:1fr}
     .docs{grid-template-columns:1fr;gap:18px}
     .form{grid-template-columns:1fr}
+    .to-top{right:14px;bottom:14px;width:38px;height:38px}
+    .arch-card{left:10px;bottom:10px;max-width:220px;padding:11px 14px}
+    .arch-card .name{font-size:20px}
+    .arch-card .theme{font-size:13.5px}
+    .arch-card .dates{font-size:11px}
     .sample-card{padding:24px}
     .contact{padding:56px 0}
   }
@@ -599,6 +608,7 @@
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="sign" id="f-sign" value="">
         <div><label for="f-store">Store name</label><input id="f-store" name="store" required></div>
         <div><label for="f-city">City / state</label><input id="f-city" name="city" required></div>
         <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required></div>
@@ -626,6 +636,8 @@
     <div class="detail" id="detailContent"></div>
   </div>
 </div>
+
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top">↑</a>
 
 <script>
 const SIGNS = [{"no": "01", "id": "aries", "name": "Aries", "element": "Fire", "elementKey": "fire", "dates": "Mar 21 – Apr 19", "start": [3, 21], "end": [4, 19], "theme": "A brave beginning", "story": "Peach and gold inclusions glow between soft lavender beads. A double-terminated clear quartz point gives the design a sense of direction, a little compass for the first day of something new.", "gift": "May each brave step bring you closer to where you want to be.", "specs": ["Lavender, red hematoid quartz, gold hematoid quartz — 12 mm", "Clear quartz double point — 9 × 11 × 16 mm", "Clear quartz spacers — 9 × 6 × 13 mm, 8 × 12 × 10 mm"], "warm": "../photos/zodiac/warm-01.webp", "white": "../photos/zodiac/white-01.webp"}, {"no": "02", "id": "taurus", "name": "Taurus", "element": "Earth", "elementKey": "earth", "dates": "Apr 20 – May 20", "start": [4, 20], "end": [5, 20], "theme": "Joy at your own pace", "story": "Butter-yellow fluorite meets two touches of pale aquamarine. Faceted clear quartz catches the light between round beads, a quiet detail for someone who notices the small pleasures of an ordinary day.", "gift": "May you always find a moment to sit in the sunshine.", "specs": ["Aquamarine, clear quartz, white azeztulite, yellow fluorite — 13 mm", "Clear quartz double point — 4 × 13 × 9 mm", "Faceted clear quartz — 10 × 10 × 12 mm"], "warm": "../photos/zodiac/warm-02.webp", "white": "../photos/zodiac/white-02.webp"}, {"no": "03", "id": "gemini", "name": "Gemini", "element": "Air", "elementKey": "air", "dates": "May 21 – Jun 21", "start": [5, 21], "end": [6, 21], "theme": "A thread of curiosity", "story": "Pink, yellow, blue and lilac alternate with smoky quartz. A tiny ring of clear beads gives the eye a place to pause. For the friend with a hundred ideas and one they are ready to follow.", "gift": "May your curiosity always lead to a good story.", "specs": ["Star rose quartz, yellow fluorite, grapefruit rose quartz, aquamarine, clear quartz — 13 mm", "Smoky quartz, gold hematoid quartz, lavender — 12 mm", "Clear quartz bead ring — 4 mm"], "warm": "../photos/zodiac/warm-03.webp", "white": "../photos/zodiac/white-03.webp"}, {"no": "04", "id": "cancer", "name": "Cancer", "element": "Water", "elementKey": "water", "dates": "Jun 22 – Jul 22", "start": [6, 22], "end": [7, 22], "theme": "A place to come home to", "story": "Pale aquamarine and moonstone meet the deeper flash of labradorite. A clear quartz cube looks like sea ice. The changing blues echo the tide, a reminder to save a little care for yourself.", "gift": "May the people you hold close hold you close, too.", "specs": ["Clear quartz bead ring — 4 mm", "Clear quartz — 8 mm, 12 mm", "Aquamarine — 10 mm, 13 mm", "Blue moonstone, labradorite — 12 mm", "Clear quartz cube — 9 × 9 × 9 mm"], "warm": "../photos/zodiac/warm-04.webp", "white": "../photos/zodiac/white-04.webp"}, {"no": "05", "id": "leo", "name": "Leo", "element": "Fire", "elementKey": "fire", "dates": "Jul 23 – Aug 22", "start": [7, 23], "end": [8, 22], "theme": "Quiet confidence", "story": "Golden tiger’s eye shines among smoky quartz and wine-red garnet. A single purple lepidolite bead sits beside a slim gold-tone spacer. Bright and deep colors meet in a tribute to quiet confidence.", "gift": "May you feel as sure of yourself backstage as in the spotlight.", "specs": ["Lepidolite, yellow tower quartz, golden tiger’s eye, white azeztulite — 13 mm", "Black-gold super seven, garnet — 12 mm", "Smoky quartz — 14 mm"], "warm": "../photos/zodiac/warm-05.webp", "white": "../photos/zodiac/white-05.webp"}, {"no": "06", "id": "virgo", "name": "Virgo", "element": "Earth", "elementKey": "earth", "dates": "Aug 23 – Sep 22", "start": [8, 23], "end": [9, 22], "theme": "Room for imperfection", "story": "Clear quartz spaces out lemon yellow, pale blue and grapefruit pink. A lone lilac kunzite bead breaks the pattern. It is a little celebration of the details that make an imperfect day beautiful.", "gift": "May you give yourself the same thoughtful care you give your work.", "specs": ["Clear quartz, aquamarine, kunzite — 12 mm", "Yellow fluorite, citrine, grapefruit rose quartz — 13 mm"], "warm": "../photos/zodiac/warm-06.webp", "white": "../photos/zodiac/white-06.webp"}, {"no": "07", "id": "libra", "name": "Libra", "element": "Air", "elementKey": "air", "dates": "Sep 23 – Oct 23", "start": [9, 23], "end": [10, 23], "theme": "A balance of your own", "story": "Grapefruit pink and soft lilac meet clear quartz. A delicate ring of small beads faces a bold double point across the bracelet. The balance between them is a reminder to give your own wishes weight.", "gift": "May the choice that feels right to you have a voice, too.", "specs": ["Clear quartz bead ring — 4 mm", "Clear quartz, kunzite — 12 mm", "Grapefruit rose quartz — 13 mm", "Lavender — 11 mm", "Clear quartz double point — 9 × 11 × 18 mm"], "warm": "../photos/zodiac/warm-07.webp", "white": "../photos/zodiac/white-07.webp"}, {"no": "08", "id": "scorpio", "name": "Scorpio", "element": "Water", "elementKey": "water", "dates": "Oct 24 – Nov 22", "start": [10, 24], "end": [11, 22], "theme": "True to yourself", "story": "Wine-red garnet sits among smoky brown beads and golden tiger’s eye. Two freeform pieces of clear quartz open a small window of light in the darker palette, a symbol of space to call your own.", "gift": "May there always be room for the things that matter to you.", "specs": ["Freeform clear quartz — 3 × 12 × 12 mm", "Smoky quartz, yellow tower quartz, garnet — 12 mm", "Golden tiger’s eye — 11 mm"], "warm": "../photos/zodiac/warm-08.webp", "white": "../photos/zodiac/white-08.webp"}, {"no": "09", "id": "sagittarius", "name": "Sagittarius", "element": "Fire", "elementKey": "fire", "dates": "Nov 23 – Dec 21", "start": [11, 23], "end": [12, 21], "theme": "The open road", "story": "A rose quartz double point sits across from a rounded pink block. A single aquamarine bead adds a patch of sky to the pink and lilac palette. A gift for someone ready to book that first ticket.", "gift": "May the places on your wish list become roads you have traveled.", "specs": ["Lavender, star rose quartz — 12 mm", "Grapefruit rose quartz, aquamarine, clear quartz — 13 mm", "Rose quartz nugget — 9 × 11 × 11 mm", "Rose quartz double point — 10 × 16 × 11 mm"], "warm": "../photos/zodiac/warm-09.webp", "white": "../photos/zodiac/white-09.webp"}, {"no": "10", "id": "capricorn", "name": "Capricorn", "element": "Earth", "elementKey": "earth", "dates": "Dec 22 – Jan 19", "start": [12, 22], "end": [1, 19], "theme": "One step higher", "story": "Polished black agate and smoky quartz frame a clear quartz cube. A fine gold-tone spacer catches the eye. The little cube suggests a stair, a tribute to the daily work behind a milestone.", "gift": "May you pause on the way up to see how far you have come.", "specs": ["White azeztulite — 13 mm", "Smoky quartz, black agate, clear quartz, black-gold super seven — 12 mm", "Clear quartz cube — 9 × 9 × 9 mm"], "warm": "../photos/zodiac/warm-10.webp", "white": "../photos/zodiac/white-10.webp"}, {"no": "11", "id": "aquarius", "name": "Aquarius", "element": "Air", "elementKey": "air", "dates": "Jan 20 – Feb 18", "start": [1, 20], "end": [2, 18], "theme": "A world of your own", "story": "Pale yellow, pink and lavender circle a freeform piece of clear quartz. Its irregular silhouette fits easily among the rounds, a small portrait of individuality and belonging.", "gift": "May your most unusual ideas find people who understand them.", "specs": ["Clear quartz bead ring — 4 mm", "Clear quartz, grapefruit rose quartz, white azeztulite, citrine — 13 mm", "Lavender — 12 mm", "Freeform clear quartz — 11 × 11 × 14 mm"], "warm": "../photos/zodiac/warm-11.webp", "white": "../photos/zodiac/white-11.webp"}, {"no": "12", "id": "pisces", "name": "Pisces", "element": "Water", "elementKey": "water", "dates": "Feb 19 – Mar 20", "start": [2, 19], "end": [3, 20], "theme": "A tender dream", "story": "Misty blue agate and aquamarine fade into lilac. The crisp outline of a rose quartz cube stands out among the soft colors, a symbol of staying tender while keeping your own boundaries.", "gift": "May you keep your dreams close and take care of the dreamer, too.", "specs": ["Aquamarine, grapefruit rose quartz — 13 mm", "Lavender, kunzite, citrine, black-gold super seven — 12 mm", "Blue lace agate — 11 mm", "Rose quartz cube — 11 × 11 × 11 mm", "Star rose quartz — 12 × 9 × 10 mm"], "warm": "../photos/zodiac/warm-12.webp", "white": "../photos/zodiac/white-12.webp"}];
@@ -694,7 +706,7 @@ function openDetail(id) {
       <ul class="specs">${s.specs.map(x => `<li>${x}</li>`).join('')}</ul>
       <p class="fine">AI-styled imagery. Stone colors, patterns and inclusions vary from piece to piece. For bead order, exact sizes and supplier naming, check the material sheet and the physical piece.</p>
       <div class="detail-actions">
-        <a class="btn" href="${mailtoFor(s)}">Ask about ${s.name}</a>
+        <button type="button" class="btn" data-ask="${s.id}">Ask about ${s.name}</button>
         <button type="button" class="btn-ghost" data-close-modal>Back to collection</button>
       </div>
     </div>`;
@@ -709,6 +721,29 @@ function openDetail(id) {
     });
   });
 }
+
+$('#detailContent').addEventListener('click', e => {
+  const ask = e.target.closest('[data-ask]');
+  if (!ask) return;
+  const s = byId(ask.dataset.ask);
+  if (s) {
+    const f = $('#inquiry');
+    if (f) {
+      if (f.sign) f.sign.value = `${s.name} (${s.no})`;
+      if (f.note) {
+        const line = `Interested in ${s.name} (${s.no}, ${s.element} sign).`;
+        if (!f.note.value.trim()) f.note.value = line;
+        else if (!f.note.value.includes(s.name)) f.note.value += '\n' + line;
+      }
+    }
+  }
+  closeModal($('#detailModal'));
+  if (s) {
+    const contact = $('#contact');
+    if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => { const store = $('#f-store'); if (store) store.focus({ preventScroll: true }); }, 450);
+  }
+});
 
 const groupsEl = $('#collection-groups');
 groupsEl.addEventListener('click', e => {
@@ -778,6 +813,7 @@ $('#inquiry').addEventListener('submit', function (e) {
       city: f.city.value,
       email: f.email.value,
       band: f.band.value,
+      sign: f.sign ? f.sign.value : '',
       note: f.note.value,
       _subject: 'New wholesale inquiry — ' + (f.store.value || 'Donghai Gems'),
       _template: 'table',
@@ -798,6 +834,16 @@ $('#inquiry').addEventListener('submit', function (e) {
     mailto();
   });
 });
+
+var toTop = document.getElementById('toTop');
+var header = document.querySelector('header');
+var onScroll = function () {
+  var y = window.scrollY || document.documentElement.scrollTop;
+  if (toTop) toTop.classList.toggle('show', y > 700);
+  if (header) header.classList.toggle('scrolled', y > 8);
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 document.addEventListener('click', function (e) {
   var btn = e.target.closest('[data-copy]');
