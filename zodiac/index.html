@@ -197,6 +197,9 @@
   .form-note{margin:0;font-size:13px;color:var(--accent-dark);background:#F4EADC;padding:10px 12px;border-radius:3px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .copy-btn{border:1px solid rgba(165,102,59,.45);background:transparent;color:var(--accent-dark);padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
   .copy-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .form-ok{margin:0;font-size:13.5px;color:#2F5D3A;background:#EAF1E6;padding:11px 13px;border-radius:3px}
+  .form input.hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+  .form button[type=submit]:disabled{opacity:.7;cursor:default}
 
   .foot{background:#2B1F17;color:rgba(247,239,226,.68);padding:30px 0;font-size:13px}
   .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -591,13 +594,18 @@
       <div class="meta">Donghai Gems · Jun Cheng International · Lianyungang, Jiangsu · Replies within one business day (US hours)</div>
     </div>
     <div class="form-card">
-      <form class="form" id="inquiry">
+      <form class="form" id="inquiry" action="https://formsubmit.co/hello@donghaigems.com" method="POST">
+        <input type="hidden" name="_subject" value="New wholesale inquiry — Donghai Gems">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div><label for="f-store">Store name</label><input id="f-store" name="store" required></div>
         <div><label for="f-city">City / state</label><input id="f-city" name="city" required></div>
         <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required></div>
         <div><label for="f-band">Price band you sell most</label><input id="f-band" name="band" placeholder="e.g. $20–40 retail"></div>
         <div class="full"><label for="f-note">What are you looking for?</label><textarea id="f-note" name="note" rows="3" placeholder="Signs, sizes, quantities, timeline"></textarea></div>
         <button type="submit">Send inquiry</button>
+        <p class="form-ok full" hidden role="status">Thanks — your inquiry is on its way. We reply within one business day, US hours.</p>
         <p class="form-note full" hidden><span>If your email app did not open, write to <a href="mailto:hello@donghaigems.com">hello@donghaigems.com</a>.</span><button type="button" class="copy-btn" data-copy="hello@donghaigems.com">Copy email</button></p>
       </form>
     </div>
@@ -744,12 +752,51 @@ document.addEventListener('keydown', e => {
 $('#inquiry').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target;
-  var body = ['Store: ' + f.store.value, 'City: ' + f.city.value, 'Email: ' + f.email.value,
-              'Price band: ' + f.band.value, '', f.note.value].join('\n');
-  location.href = 'mailto:hello@donghaigems.com?subject=' + encodeURIComponent('Wholesale inquiry - ' + f.store.value)
-                + '&body=' + encodeURIComponent(body);
+  var btn = f.querySelector('button[type=submit]');
   var note = f.querySelector('.form-note');
-  if (note) note.hidden = false;
+  var ok = f.querySelector('.form-ok');
+  if (ok) ok.hidden = true;
+  if (note) note.hidden = true;
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  var finish = function () {
+    btn.disabled = false;
+    btn.textContent = 'Send inquiry';
+  };
+  var mailto = function () {
+    var body = ['Store: ' + f.store.value, 'City: ' + f.city.value, 'Email: ' + f.email.value,
+                'Price band: ' + f.band.value, '', f.note.value].join('\n');
+    location.href = 'mailto:hello@donghaigems.com?subject=' + encodeURIComponent('Wholesale inquiry - ' + f.store.value)
+                  + '&body=' + encodeURIComponent(body);
+    if (note) note.hidden = false;
+  };
+  fetch('https://formsubmit.co/ajax/hello@donghaigems.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      store: f.store.value,
+      city: f.city.value,
+      email: f.email.value,
+      band: f.band.value,
+      note: f.note.value,
+      _subject: 'New wholesale inquiry — ' + (f.store.value || 'Donghai Gems'),
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: f.email.value,
+      _honey: f._honey ? f._honey.value : ''
+    })
+  }).then(function (r) { return r.json(); }).then(function (res) {
+    finish();
+    if (res && String(res.success) === 'true') {
+      f.reset();
+      if (ok) ok.hidden = false;
+    } else {
+      mailto();
+    }
+  }).catch(function () {
+    finish();
+    mailto();
+  });
 });
 
 document.addEventListener('click', function (e) {
