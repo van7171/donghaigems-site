@@ -1,5 +1,6 @@
 import json
 import os
+from collection_data import DESIGNS, STANDARD_STYLES
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
@@ -217,22 +218,71 @@ for sid in featured_ids:
 
 sign_index_html = '<nav class="sign-index" aria-label="All twelve zodiac signs"><span>All twelve:</span>' + ''.join(f'<a href="zodiac/#{s["id"]}">{s["name"]}</a>' for s in signs) + '</nav>'
 
+std_tiles_html = []
+for s in STANDARD_STYLES:
+    main = f"photos/standard/{s['id']}-1.webp"
+    white = f"photos/standard/{s['id']}-white.webp"
+    std_tiles_html.append(f'''<a class="std-tile" href="standard/#{s['id']}">
+        <div class="std-media"><img class="std-main" src="{main}" alt="{s['name']} crystal bracelet" loading="lazy" decoding="async" width="400" height="400"><img class="std-white" src="{white}" alt="" loading="lazy" decoding="async" width="400" height="400"><span class="std-view">View details →</span></div>
+        <div class="std-meta">{s['no']} · Single stone</div>
+        <h3>{s['name']}</h3>
+        <div class="std-theme">{s['theme']}</div>
+      </a>''')
+
+design_links_html = '<nav class="design-links" aria-label="All seven new designs"><span>All seven:</span>' + ''.join(f'<a href="designs/#{d["id"]}">{d["no"]} {d["name"]}</a>' for d in DESIGNS) + '</nav>'
+
 home_html = read('home.template.html')
 home_html = home_html.replace('__FEATURED__', '\n      '.join(featured_html))
 home_html = home_html.replace('__SIGNINDEX__', sign_index_html)
+home_html = home_html.replace('__STD_TILES__', '\n      '.join(std_tiles_html))
+home_html = home_html.replace('__DESIGN_LINKS__', design_links_html)
 home_html = home_html.replace('/*__APP__*/', read('home-app.js'))
-assert '__FEATURED__' not in home_html and '__SIGNINDEX__' not in home_html and '/*__APP__*/' not in home_html
+for leftover in ('__FEATURED__', '__SIGNINDEX__', '__STD_TILES__', '__DESIGN_LINKS__', '/*__APP__*/'):
+    assert leftover not in home_html, leftover
 with open(os.path.join(REPO, 'index.html'), 'w', encoding='utf-8') as f:
     f.write(home_html)
 print('wrote index.html', len(home_html), 'chars')
 
 
 # ---------- new designs page ----------
-designs_meta = [
-    ('blossom', 'Blossom Hour'),
-    ('golden', 'Golden Ripple'),
-    ('bubble', 'Bubble Quartz'),
-]
+designs_rows_html = []
+designs_index_html = []
+for i, d in enumerate(DESIGNS):
+    flip = ' flip' if i % 2 else ''
+    imgs = d['images']
+    main_fn, main_alt = imgs[0]
+    thumbs = []
+    for j, (fn, alt) in enumerate(imgs):
+        active = ' class="active"' if j == 0 else ''
+        thumbs.append(f'<button type="button"{active} data-src="../photos/new/{fn}" data-alt="{alt}"><img src="../photos/new/{fn}" alt="" width="64" height="64" loading="lazy"></button>')
+    specs = '\n'.join(f'          <li>{x}</li>' for x in d['specs'])
+    caption = f'\n        <p class="dz-caption">{d["caption"]}</p>' if d.get('caption') else ''
+    note = f'Interested in {d["name"]}. Please send prices and lead time.'
+    designs_rows_html.append(f'''<div class="dz-row{flip}" id="{d['id']}">
+      <div class="dz-gallery" data-gallery>
+        <div class="dz-main"><img id="main-{d['id']}" src="../photos/new/{main_fn}" alt="{main_alt}" width="800" height="800" loading="lazy" decoding="async"></div>
+        <div class="dz-thumbs" role="group" aria-label="{d['name']} photos">
+          {chr(10).join('          ' + t for t in thumbs).strip()}
+        </div>{caption}
+      </div>
+      <div class="dz-body">
+        <div class="dz-meta">{d['no']} · {d['cn']}</div>
+        <h3>{d['name']}</h3>
+        <div class="dz-theme">{d['theme']}</div>
+        <p class="dz-story">{d['story']}</p>
+        <h4>Stones &amp; sizes <small>Approximate; supplier naming</small></h4>
+        <ul class="dz-specs">
+{specs}
+        </ul>
+        <div class="dz-actions">
+          <a class="btn" href="#contact" data-ask="{d['name']}" data-note="{note}">Ask about {d['name']}</a>
+          <span class="micro">30 pieces minimum · mixed sizes fine</span>
+        </div>
+      </div>
+    </div>''')
+    designs_index_html.append(f'<a href="#{d["id"]}"><b>{d["no"]}</b>{d["name"]}</a>')
+
+designs_names = ', '.join(d['name'] for d in DESIGNS[:-1]) + ' and ' + DESIGNS[-1]['name']
 designs_jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -253,19 +303,19 @@ designs_jsonld = {
             '@type': 'CollectionPage',
             'name': 'New Designs',
             'url': 'https://donghaigems.com/designs/',
-            'description': 'Three new crystal bracelet designs from Donghai: Blossom Hour, Golden Ripple and Bubble Quartz.',
+            'description': f'Seven new crystal bracelet designs from Donghai: {designs_names}.',
             'isPartOf': {'@type': 'WebSite', 'name': 'Donghai Gems', 'url': 'https://donghaigems.com/'},
             'mainEntity': {
                 '@type': 'ItemList',
-                'numberOfItems': len(designs_meta),
+                'numberOfItems': len(DESIGNS),
                 'itemListElement': [
                     {
                         '@type': 'ListItem',
                         'position': i + 1,
-                        'name': f'{name} Crystal Bracelet',
-                        'url': f'https://donghaigems.com/designs/#{did}',
+                        'name': f"{d['name']} Crystal Bracelet",
+                        'url': f"https://donghaigems.com/designs/#{d['id']}",
                     }
-                    for i, (did, name) in enumerate(designs_meta)
+                    for i, d in enumerate(DESIGNS)
                 ],
             },
         },
@@ -273,10 +323,86 @@ designs_jsonld = {
 }
 
 designs_html = read('designs.template.html')
+designs_html = designs_html.replace('__DESIGN_ROWS__', '\n\n    '.join(designs_rows_html))
+designs_html = designs_html.replace('__DESIGN_INDEX__', '\n      '.join(designs_index_html))
 designs_html = designs_html.replace('__JSONLD__', json.dumps(designs_jsonld, ensure_ascii=False))
 designs_html = designs_html.replace('/*__APP__*/', read('designs-app.js'))
-assert '__JSONLD__' not in designs_html and '/*__APP__*/' not in designs_html
+for leftover in ('__DESIGN_ROWS__', '__DESIGN_INDEX__', '__JSONLD__', '/*__APP__*/'):
+    assert leftover not in designs_html, leftover
 os.makedirs(os.path.join(REPO, 'designs'), exist_ok=True)
 with open(os.path.join(REPO, 'designs', 'index.html'), 'w', encoding='utf-8') as f:
     f.write(designs_html)
 print('wrote designs/index.html', len(designs_html), 'chars')
+
+
+# ---------- standard styles page ----------
+std_cards_html = []
+std_data = []
+for s in STANDARD_STYLES:
+    imgs = [{'src': f'../photos/standard/{fn}', 'alt': alt} for fn, alt in s['images']]
+    main = imgs[0]
+    std_cards_html.append(f'''<article class="p-card" id="{s['id']}" data-stone="{s['id']}" tabindex="0" role="button" aria-label="View {s['name']} details">
+          <div class="p-media"><img src="{main['src']}" alt="{main['alt']}" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/{s['id']}-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
+          <div class="p-dates">{s['no']} · Standard</div>
+          <h3>{s['name']}</h3>
+          <div class="p-theme">{s['theme']}</div>
+        </article>''')
+    std_data.append({
+        'id': s['id'],
+        'no': s['no'],
+        'name': s['name'],
+        'stone': s['stone'],
+        'theme': s['theme'],
+        'desc': s['desc'],
+        'images': imgs,
+    })
+
+standard_jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            'name': 'Donghai Gems',
+            'url': 'https://donghaigems.com/',
+            'email': 'hello@donghaigems.com',
+            'description': 'Wholesale crystal bracelets from Donghai, Jiangsu, China.',
+            'address': {
+                '@type': 'PostalAddress',
+                'addressLocality': 'Lianyungang',
+                'addressRegion': 'Jiangsu',
+                'addressCountry': 'CN',
+            },
+        },
+        {
+            '@type': 'CollectionPage',
+            'name': 'Standard Styles',
+            'url': 'https://donghaigems.com/standard/',
+            'description': 'Nine single-stone crystal bracelet styles from Donghai, Jiangsu: clear quartz, Himalayan clear quartz, white labradorite, smoky quartz, amethyst, rose quartz, strawberry quartz, citrine and aquamarine.',
+            'isPartOf': {'@type': 'WebSite', 'name': 'Donghai Gems', 'url': 'https://donghaigems.com/'},
+            'mainEntity': {
+                '@type': 'ItemList',
+                'numberOfItems': len(STANDARD_STYLES),
+                'itemListElement': [
+                    {
+                        '@type': 'ListItem',
+                        'position': i + 1,
+                        'name': f"{s['name']} Crystal Bracelet",
+                        'url': f"https://donghaigems.com/standard/#{s['id']}",
+                    }
+                    for i, s in enumerate(STANDARD_STYLES)
+                ],
+            },
+        },
+    ],
+}
+
+standard_html = read('standard.template.html')
+standard_html = standard_html.replace('__STD_CARDS__', '\n        '.join(std_cards_html))
+standard_html = standard_html.replace('__JSONLD__', json.dumps(standard_jsonld, ensure_ascii=False))
+standard_html = standard_html.replace('/*__APP__*/', read('standard-app.js').replace('__STD_DATA__', json.dumps(std_data, ensure_ascii=False)))
+for leftover in ('__STD_CARDS__', '__STD_DATA__', '__JSONLD__', '/*__APP__*/'):
+    assert leftover not in standard_html, leftover
+os.makedirs(os.path.join(REPO, 'standard'), exist_ok=True)
+with open(os.path.join(REPO, 'standard', 'index.html'), 'w', encoding='utf-8') as f:
+    f.write(standard_html)
+print('wrote standard/index.html', len(standard_html), 'chars')
