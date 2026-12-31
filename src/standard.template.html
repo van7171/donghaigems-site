@@ -43,7 +43,7 @@
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
   [id]{scroll-margin-top:90px}
 
-  header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.92);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
+  header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.92);-webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
   header.scrolled{box-shadow:0 10px 26px -22px rgba(43,31,23,.55)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
   .brand{font-family:var(--serif);font-size:20px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--ink);display:inline-block;text-decoration:none}
@@ -196,12 +196,12 @@
   .foot-logo:hover{color:#F7EFE2;text-decoration:none}
   .foot-logo i{font-style:normal;color:var(--gold);font-size:12px;margin-left:4px;vertical-align:middle}
   .foot-brand p{margin:12px 0 10px;max-width:38ch;line-height:1.7;color:rgba(247,239,226,.7)}
-  .foot-meta{font-size:11.5px;letter-spacing:.06em;color:rgba(247,239,226,.48)}
+  .foot-meta{font-size:11.5px;letter-spacing:.06em;color:rgba(247,239,226,.62)}
   .foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
   .foot-col b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
   .foot-col a{color:rgba(247,239,226,.78);font-size:13.5px;overflow-wrap:anywhere}
   .foot-col a:hover{color:#F7EFE2;text-decoration:none}
-  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:12px;color:rgba(247,239,226,.5)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:12px;color:rgba(247,239,226,.62)}
   .foot-bottom a{color:rgba(247,239,226,.68)}
   .foot-bottom a:hover{color:#F7EFE2;text-decoration:none}
 
@@ -240,7 +240,7 @@
 
   /* detail modal */
   .modal{position:fixed;inset:0;z-index:2500;display:flex;align-items:center;justify-content:center;padding:24px}
-  .modal-backdrop{position:absolute;inset:0;background:rgba(14,12,10,.64);backdrop-filter:blur(4px)}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(14,12,10,.64);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   .modal-card{position:relative;z-index:1;width:min(1040px,100%);max-height:min(90vh,920px);overflow:auto;border-radius:10px;background:#fbf7f0;color:#2b1f17;box-shadow:0 30px 80px rgba(0,0,0,.38);animation:modalIn .18s ease-out}
   @keyframes modalIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .modal-close{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid #d8c5ab;background:rgba(251,247,240,.94);color:#171a1c;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
@@ -351,6 +351,19 @@
     .more-copy{left:18px;right:18px;bottom:16px}
     .more-collections+.wholesale{padding-top:48px}
   }
+  @media(max-width:360px){
+    .bar{gap:8px}
+    .brand{font-size:15px;letter-spacing:.1em}
+    .brand i{font-size:10px;margin-left:2px}
+    .nav-cta{font-size:11px;padding:6px 8px}
+    .hero-index{gap:6px 8px;font-size:11px}
+    .hero-index a{font-size:10.5px;padding:5px 9px}
+    .actions{gap:12px}
+    .btn{padding:13px 18px;font-size:14px}
+    .link{font-size:14px}
+    .foot-top{grid-template-columns:1fr;gap:24px}
+    .foot-col{width:100%}
+  }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -379,7 +392,7 @@
   <div>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep" aria-hidden="true">✦</span><span>Standard Styles</span></nav>
     <div class="eyebrow">Jun Cheng International · Standard styles</div>
-    <h1>The classics, in <em>every colour.</em></h1>
+    <h1>The classics, in <em>every color.</em></h1>
     <p class="lede">Nine single-stone bracelets — clear quartz, amethyst, rose quartz, citrine, aquamarine and more. The same Donghai workshop, the same wholesale terms and the same sample pack as the Zodiac line.</p>
     <div class="actions">
       <a class="btn" href="#collection">Explore the standard styles</a>
@@ -421,7 +434,7 @@
     <div class="p-grid">
         __STD_CARDS__
     </div>
-    <p class="collection-note">Photos show the style; stone colours, patterns and inclusions vary from piece to piece. Bead size and grade are confirmed on your sheet.</p>
+    <p class="collection-note">Photos show the style; stone colors, patterns and inclusions vary from piece to piece. Bead size and grade are confirmed on your sheet.</p>
     <div class="collection-cta">
       <button type="button" class="btn" data-ask="Standard styles" data-note="Please send the standard styles sheet with prices, bead sizes and lead time.">Ask for the standard-styles sheet</button>
       <span class="micro">6, 8 and 10 mm quoted on request · 30 pieces per design</span>

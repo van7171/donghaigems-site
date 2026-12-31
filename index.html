@@ -43,7 +43,7 @@
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
   [id]{scroll-margin-top:90px}
 
-  header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.92);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
+  header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.92);-webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
   header.scrolled{box-shadow:0 10px 26px -22px rgba(43,31,23,.55)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
   .brand{font-family:var(--serif);font-size:20px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--ink);display:inline-block;text-decoration:none}
@@ -201,12 +201,12 @@
   .foot-logo:hover{color:#F7EFE2;text-decoration:none}
   .foot-logo i{font-style:normal;color:var(--gold);font-size:12px;margin-left:4px;vertical-align:middle}
   .foot-brand p{margin:12px 0 10px;max-width:38ch;line-height:1.7;color:rgba(247,239,226,.7)}
-  .foot-meta{font-size:11.5px;letter-spacing:.06em;color:rgba(247,239,226,.48)}
+  .foot-meta{font-size:11.5px;letter-spacing:.06em;color:rgba(247,239,226,.62)}
   .foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
   .foot-col b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
   .foot-col a{color:rgba(247,239,226,.78);font-size:13.5px;overflow-wrap:anywhere}
   .foot-col a:hover{color:#F7EFE2;text-decoration:none}
-  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:12px;color:rgba(247,239,226,.5)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:12px;color:rgba(247,239,226,.62)}
   .foot-bottom a{color:rgba(247,239,226,.68)}
   .foot-bottom a:hover{color:#F7EFE2;text-decoration:none}
 
@@ -325,14 +325,25 @@
     .foot-brand{grid-column:1/-1}
     .foot-bottom{flex-direction:column;align-items:flex-start;gap:10px}
   }
+  @media(max-width:360px){
+    .bar{gap:8px}
+    .brand{font-size:15px;letter-spacing:.1em}
+    .brand i{font-size:10px;margin-left:2px}
+    .nav-cta{font-size:11px;padding:6px 8px}
+    .hero-index{gap:6px 8px;font-size:11px}
+    .hero-index a{font-size:10.5px;padding:5px 9px}
+    .actions{gap:12px}
+    .btn{padding:13px 18px;font-size:14px}
+    .link{font-size:14px}
+    .foot-top{grid-template-columns:1fr;gap:24px}
+    .foot-col{width:100%}
+  }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   }
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Donghai Gems","url":"https://donghaigems.com/","email":"hello@donghaigems.com","description":"Wholesale crystal bracelets from Donghai, Jiangsu, China.","address":{"@type":"PostalAddress","addressLocality":"Lianyungang","addressRegion":"Jiangsu","addressCountry":"CN"}},{"@type":"WebSite","name":"Donghai Gems","url":"https://donghaigems.com/"}]}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Donghai Gems", "url": "https://donghaigems.com/", "email": "hello@donghaigems.com", "description": "Wholesale crystal bracelets from Donghai, Jiangsu, China.", "address": {"@type": "PostalAddress", "addressLocality": "Lianyungang", "addressRegion": "Jiangsu", "addressCountry": "CN"}}, {"@type": "WebSite", "name": "Donghai Gems", "url": "https://donghaigems.com/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the stone natural?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every batch states whether it is natural, heated or dyed. If a stone is dyed, it is written on the packing list — we do not sell dyed stone as natural."}}, {"@type": "Question", "name": "What is the minimum order?", "acceptedAnswer": {"@type": "Answer", "text": "30 pieces per design. Mixed sizes within a design are fine. The sample pack has no minimum attached."}}, {"@type": "Question", "name": "Do you only sell zodiac bracelets?", "acceptedAnswer": {"@type": "Answer", "text": "No. We have three lines: Zodiac Crystal Bracelets (12 signs), nine standard single-stone styles (clear quartz, amethyst, rose quartz, citrine and more), and seven new designs. Tell us what your store sells and we will include the relevant styles in your sheet."}}, {"@type": "Question", "name": "Can I get the English copy and photos for each sign?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every design comes with an English story, a gift note, a white-background photo and a material and size sheet. Ask for the full catalogue or individual sign sheets."}}, {"@type": "Question", "name": "Who pays the duty?", "acceptedAnswer": {"@type": "Answer", "text": "On DDP we do — the price you see includes duty and delivery. If you hold an EIN and prefer to clear customs yourself, we ship CIF and you handle duty."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Sample packs and production timing are confirmed in writing before you pay. Tell us your timeline and we will quote the ship date and transit window with your sheet."}}, {"@type": "Question", "name": "Can we use our own logo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — logo cards and neutral packaging are standard options. Tell us at order time."}}]}]}</script>
 </head>
 <body id="top">
 <a class="skip" href="#collection">Skip to content</a>

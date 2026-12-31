@@ -147,10 +147,10 @@ DESIGNS = [
         'story': 'Clear quartz round beads with a single aquamarine or rose quartz bead, finished with a silver-tone clasp and a fine chain. The simplest thing we make — clean, light and easy to layer.',
         'specs': [
             'Clear quartz round beads — size on request',
-            'One aquamarine bead (aquamarine colourway) or one rose quartz bead (rose quartz colourway)',
+            'One aquamarine bead (aquamarine colorway) or one rose quartz bead (rose quartz colorway)',
             'Silver-tone clasp and fine chain',
         ],
-        'caption': 'Aquamarine colourway shown first; the rose quartz colourway is in photos 2–3.',
+        'caption': 'Aquamarine colorway shown first; the rose quartz colorway is in photos 2–3.',
         'images': [
             ('bubble-aqua.webp', 'Bubble Quartz bracelet with clear quartz beads and one aquamarine bead, silver-tone clasp and chain'),
             ('bubble-rose.webp', 'Bubble Quartz bracelet with one rose quartz bead'),
@@ -167,7 +167,7 @@ STANDARD_STYLES = [
         'name': 'Clear Quartz',
         'stone': 'Clear quartz',
         'theme': 'Clean, glassy and endlessly wearable',
-        'desc': 'Clear quartz beads with a bright, transparent finish — the simplest bracelet in the collection and easy to layer with colour.',
+        'desc': 'Clear quartz beads with a bright, transparent finish — the simplest bracelet in the collection and easy to layer with color.',
         'images': [
             ('clear-quartz-1.webp', 'Clear quartz bracelet styled on a dark background'),
             ('clear-quartz-2.webp', 'Clear quartz bracelet from a second angle'),
@@ -227,7 +227,7 @@ STANDARD_STYLES = [
         'name': 'Amethyst',
         'stone': 'Amethyst',
         'theme': 'Deep violet, classic and vivid',
-        'desc': 'Deep violet amethyst beads with a rich, saturated colour.',
+        'desc': 'Deep violet amethyst beads with a rich, saturated color.',
         'images': [
             ('amethyst-1.webp', 'Amethyst bracelet styled on a light background'),
             ('amethyst-2.webp', 'Amethyst bracelet from a second angle'),

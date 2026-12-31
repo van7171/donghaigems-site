@@ -43,7 +43,7 @@ function openDetail(id) {
         <li>Dye status: stated on every packing list</li>
         <li>Minimum: 30 pieces per design</li>
       </ul>
-      <p class="fine">Natural stone; colour and inclusions vary from piece to piece. Photos show the style; bead size and grade are confirmed on your sheet.</p>
+      <p class="fine">Natural stone; color and inclusions vary from piece to piece. Photos show the style; bead size and grade are confirmed on your sheet.</p>
       <div class="detail-actions">
         <button type="button" class="btn" data-ask="${s.name}" data-note="Interested in ${s.name} (standard style). Please send prices and lead time.">Ask about ${s.name}</button>
         <button type="button" class="btn-ghost" data-close-modal>Back to collection</button>

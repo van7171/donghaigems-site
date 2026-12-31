@@ -9,7 +9,8 @@ The pages published at the repository root (`index.html`, `zodiac/index.html`, `
 - `standard.template.html` + `standard-app.js` → `standard/index.html`
 - `designs.template.html` + `designs-app.js` → `designs/index.html`
 - `collection_data.py` holds the nine standard-style entries and the seven new-design entries (copy, specs, photo lists).
-- `site-build.py` holds the twelve sign entries (stories, gift notes, stone specs), the homepage tiles, and shared build logic.
+- `404.template.html` → `404.html` (branded not-found page served by GitHub Pages).
+- `site-build.py` holds the twelve sign entries (stories, gift notes, stone specs), the homepage tiles, structured data (FAQPage + BreadcrumbList), and shared build logic.
 
 ## Rebuild
 

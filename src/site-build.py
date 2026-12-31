@@ -1,5 +1,7 @@
+import html as html_lib
 import json
 import os
+import re
 from collection_data import DESIGNS, STANDARD_STYLES
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -133,6 +135,32 @@ def read(name):
         return f.read()
 
 
+def extract_faq(page_html):
+    faq = []
+    for m in re.finditer(r'<details[^>]*>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>', page_html, re.S):
+        q = html_lib.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip()
+        a = html_lib.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()
+        a = re.sub(r'\s+', ' ', a)
+        faq.append({'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}})
+    return faq
+
+
+def faq_jsonld(page_html):
+    qa = extract_faq(page_html)
+    assert qa, 'no FAQ items found'
+    return {'@type': 'FAQPage', 'mainEntity': qa}
+
+
+def breadcrumb_jsonld(items):
+    return {
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': name, 'item': url}
+            for i, (name, url) in enumerate(items)
+        ],
+    }
+
+
 # ---------- zodiac collection page ----------
 groups_html = []
 for key, name, ids in elements:
@@ -192,7 +220,13 @@ jsonld = {
     ],
 }
 
-zodiac_html = read('site-index.template.html')
+zodiac_tpl = read('site-index.template.html')
+jsonld['@graph'].append(faq_jsonld(zodiac_tpl))
+jsonld['@graph'].append(breadcrumb_jsonld([
+    ('Home', 'https://donghaigems.com/'),
+    ('Zodiac Crystal Bracelets', 'https://donghaigems.com/zodiac/'),
+]))
+zodiac_html = zodiac_tpl
 zodiac_html = zodiac_html.replace('__GROUPS__', '\n      '.join(groups_html))
 zodiac_html = zodiac_html.replace('__SIGNS__', json.dumps(signs, ensure_ascii=False))
 zodiac_html = zodiac_html.replace('__JSONLD__', json.dumps(jsonld, ensure_ascii=False))
@@ -231,13 +265,35 @@ for s in STANDARD_STYLES:
 
 design_links_html = '<nav class="design-links" aria-label="All seven new designs"><span>All seven:</span>' + ''.join(f'<a href="designs/#{d["id"]}">{d["no"]} {d["name"]}</a>' for d in DESIGNS) + '</nav>'
 
-home_html = read('home.template.html')
+home_tpl = read('home.template.html')
+home_jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            'name': 'Donghai Gems',
+            'url': 'https://donghaigems.com/',
+            'email': 'hello@donghaigems.com',
+            'description': 'Wholesale crystal bracelets from Donghai, Jiangsu, China.',
+            'address': {
+                '@type': 'PostalAddress',
+                'addressLocality': 'Lianyungang',
+                'addressRegion': 'Jiangsu',
+                'addressCountry': 'CN',
+            },
+        },
+        {'@type': 'WebSite', 'name': 'Donghai Gems', 'url': 'https://donghaigems.com/'},
+        faq_jsonld(home_tpl),
+    ],
+}
+home_html = home_tpl
+home_html = home_html.replace('__JSONLD__', json.dumps(home_jsonld, ensure_ascii=False))
 home_html = home_html.replace('__FEATURED__', '\n      '.join(featured_html))
 home_html = home_html.replace('__SIGNINDEX__', sign_index_html)
 home_html = home_html.replace('__STD_TILES__', '\n      '.join(std_tiles_html))
 home_html = home_html.replace('__DESIGN_LINKS__', design_links_html)
 home_html = home_html.replace('/*__APP__*/', read('home-app.js'))
-for leftover in ('__FEATURED__', '__SIGNINDEX__', '__STD_TILES__', '__DESIGN_LINKS__', '/*__APP__*/'):
+for leftover in ('__FEATURED__', '__SIGNINDEX__', '__STD_TILES__', '__DESIGN_LINKS__', '__JSONLD__', '/*__APP__*/'):
     assert leftover not in home_html, leftover
 with open(os.path.join(REPO, 'index.html'), 'w', encoding='utf-8') as f:
     f.write(home_html)
@@ -323,7 +379,13 @@ designs_jsonld = {
     ],
 }
 
-designs_html = read('designs.template.html')
+designs_tpl = read('designs.template.html')
+designs_jsonld['@graph'].append(faq_jsonld(designs_tpl))
+designs_jsonld['@graph'].append(breadcrumb_jsonld([
+    ('Home', 'https://donghaigems.com/'),
+    ('New Designs', 'https://donghaigems.com/designs/'),
+]))
+designs_html = designs_tpl
 designs_html = designs_html.replace('__DESIGN_ROWS__', '\n\n    '.join(designs_rows_html))
 designs_html = designs_html.replace('__DESIGN_INDEX__', '\n      '.join(designs_index_html))
 designs_html = designs_html.replace('__JSONLD__', json.dumps(designs_jsonld, ensure_ascii=False))
@@ -398,7 +460,13 @@ standard_jsonld = {
     ],
 }
 
-standard_html = read('standard.template.html')
+standard_tpl = read('standard.template.html')
+standard_jsonld['@graph'].append(faq_jsonld(standard_tpl))
+standard_jsonld['@graph'].append(breadcrumb_jsonld([
+    ('Home', 'https://donghaigems.com/'),
+    ('Standard Styles', 'https://donghaigems.com/standard/'),
+]))
+standard_html = standard_tpl
 standard_html = standard_html.replace('__STD_CARDS__', '\n        '.join(std_cards_html))
 standard_html = standard_html.replace('__JSONLD__', json.dumps(standard_jsonld, ensure_ascii=False))
 standard_html = standard_html.replace('/*__APP__*/', read('standard-app.js').replace('__STD_DATA__', json.dumps(std_data, ensure_ascii=False)))
@@ -408,3 +476,10 @@ os.makedirs(os.path.join(REPO, 'standard'), exist_ok=True)
 with open(os.path.join(REPO, 'standard', 'index.html'), 'w', encoding='utf-8') as f:
     f.write(standard_html)
 print('wrote standard/index.html', len(standard_html), 'chars')
+
+
+# ---------- branded 404 page ----------
+not_found_html = read('404.template.html')
+with open(os.path.join(REPO, '404.html'), 'w', encoding='utf-8') as f:
+    f.write(not_found_html)
+print('wrote 404.html', len(not_found_html), 'chars')
