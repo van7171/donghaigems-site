@@ -167,12 +167,12 @@ for key, name, ids in elements:
     cards = []
     for sid in ids:
         s = by_id[sid]
-        cards.append(f'''<article class="p-card" id="{s['id']}" data-sign="{s['id']}" tabindex="0" role="button" aria-label="Read the story of {s['name']}">
+        cards.append(f'''<div class="p-card" id="{s['id']}" data-sign="{s['id']}" tabindex="0" role="button" aria-label="Read the story of {s['name']}">
           <div class="p-media"><img src="{s['warm']}" alt="{s['name']} crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">{s['dates']}</div>
           <h3>{s['name']}</h3>
           <div class="p-theme">{s['theme']}</div>
-        </article>''')
+        </div>''')
     names = ' · '.join(by_id[i]['name'] for i in ids)
     groups_html.append(f'''<div class="group" id="{key}" data-el="{key}">
         <div class="group-head"><h3>{name}</h3><div class="rule"></div><span>{names}</span></div>
@@ -310,7 +310,7 @@ for i, d in enumerate(DESIGNS):
     thumbs = []
     for j, (fn, alt) in enumerate(imgs):
         active = ' class="active"' if j == 0 else ''
-        thumbs.append(f'<button type="button"{active} data-src="../photos/new/{fn}" data-alt="{alt}"><img src="../photos/new/{fn}" alt="" width="64" height="64" loading="lazy"></button>')
+        thumbs.append(f'<button type="button"{active} data-src="../photos/new/{fn}" data-alt="{alt}" aria-label="Show photo {j + 1} of {d["name"]}"><img src="../photos/new/{fn}" alt="" width="64" height="64" loading="lazy"></button>')
     specs = '\n'.join(f'          <li>{x}</li>' for x in d['specs'])
     caption = f'\n        <p class="dz-caption">{d["caption"]}</p>' if d.get('caption') else ''
     dots = ''.join(f'<i style="background:{c}"></i>' for c in d['dots'])
@@ -404,12 +404,12 @@ std_data = []
 for s in STANDARD_STYLES:
     imgs = [{'src': f'../photos/standard/{fn}', 'alt': alt} for fn, alt in s['images']]
     main = imgs[0]
-    std_cards_html.append(f'''<article class="p-card" id="{s['id']}" data-stone="{s['id']}" tabindex="0" role="button" aria-label="View {s['name']} details">
+    std_cards_html.append(f'''<div class="p-card" id="{s['id']}" data-stone="{s['id']}" tabindex="0" role="button" aria-label="View {s['name']} details">
           <div class="p-media"><img src="{main['src']}" alt="{main['alt']}" loading="lazy" decoding="async" width="400" height="400"><img class="p-white" src="../photos/standard/{s['id']}-white.webp" alt="" loading="lazy" decoding="async" width="400" height="400"><div class="p-view">View details →</div></div>
           <div class="p-dates"><span class="stone-dot" style="background:{s['dot']}"></span>{s['no']} · Standard</div>
           <h3>{s['name']}</h3>
           <div class="p-theme">{s['theme']}</div>
-        </article>''')
+        </div>''')
     std_data.append({
         'id': s['id'],
         'no': s['no'],

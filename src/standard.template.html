@@ -259,11 +259,11 @@
   .detail-body .theme{font-style:italic;font-size:19px;margin-bottom:16px;font-family:var(--serif);color:var(--accent)}
   .detail-body .story{margin:0 0 16px;font-size:15.5px;line-height:1.7;color:var(--body)}
   .detail-body h3{font-size:18px;font-weight:400;margin:0 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--serif);color:var(--ink)}
-  .detail-body h3 small{font-size:11px;font-weight:400;letter-spacing:.04em;opacity:.65;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .detail-body h3 small{font-size:11px;font-weight:400;letter-spacing:.04em;opacity:.85;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .detail-body .specs{list-style:none;margin:0 0 14px;padding:0;font-size:14px;line-height:1.55;color:var(--body)}
   .detail-body .specs li{padding:6px 0 6px 14px;position:relative;border-bottom:1px solid #e7d9c5}
   .detail-body .specs li::before{content:"";position:absolute;left:0;top:14px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
-  .detail-body .fine{font-size:11.5px;line-height:1.55;opacity:.75;margin:0 0 20px;color:var(--muted)}
+  .detail-body .fine{font-size:11.5px;line-height:1.55;margin:0 0 20px;color:var(--muted)}
   .detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
   .detail-actions .btn{display:inline-block;padding:12px 20px;border-radius:3px;font-size:14.5px;font-weight:600;text-decoration:none;border:0;background:var(--accent);color:#fff}
   .detail-actions .btn:hover{background:var(--accent-dark)}
@@ -387,6 +387,8 @@
     </nav>
   </div>
 </header>
+
+<main id="main">
 
 <div class="wrap hero">
   <div>
@@ -591,6 +593,8 @@
   </div>
 </div>
 
+</main>
+
 <footer class="foot">
   <div class="wrap">
     <div class="foot-top">
@@ -618,6 +622,7 @@
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
+  <a class="to-top" id="toTop" href="#top" aria-label="Back to top">↑</a>
 </footer>
 
 <div class="modal" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
@@ -628,7 +633,6 @@
   </div>
 </div>
 
-<a class="to-top" id="toTop" href="#top" aria-label="Back to top">↑</a>
 
 <script>
 /*__APP__*/

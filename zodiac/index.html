@@ -235,22 +235,22 @@
   .detail-media img{width:100%;height:auto;max-width:470px;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#fff}
   .detail-thumbs{display:flex;gap:8px}
   .detail-thumbs button{border:1px solid #d8c5ab;background:transparent;padding:6px 12px;border-radius:999px;font-size:12px;line-height:1.4;color:#5b4636}
-  .detail-thumbs button.active{background:#a5663b;border-color:#a5663b;color:#fff}
+  .detail-thumbs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
   .detail-body{padding:44px 40px 34px;display:flex;flex-direction:column}
-  .detail-body .eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:600;color:#a5663b}
+  .detail-body .eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:600;color:var(--accent)}
   .detail-body h2{font-size:clamp(32px,4vw,42px);line-height:1.1;margin:0 0 4px;font-weight:400;font-family:var(--serif)}
-  .detail-body .theme{font-style:italic;font-size:19px;margin-bottom:16px;font-family:var(--serif);color:#a5663b}
+  .detail-body .theme{font-style:italic;font-size:19px;margin-bottom:16px;font-family:var(--serif);color:var(--accent)}
   .detail-body .story{margin:0 0 16px;font-size:15.5px;line-height:1.7;color:#5b4636}
   .detail-body .gift{margin:0 0 20px;padding:12px 16px;font-style:italic;font-size:17px;line-height:1.55;border-left:2px solid #c49a62;color:#844d29;background:#f3e8d8;font-family:var(--serif)}
-  .detail-body .gift span{display:block;font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-bottom:4px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .detail-body .gift span{display:block;font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .detail-body h3{font-size:18px;font-weight:400;margin:0 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--serif);color:#2b1f17}
-  .detail-body h3 small{font-size:11px;font-weight:400;letter-spacing:.04em;opacity:.65;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .detail-body h3 small{font-size:11px;font-weight:400;letter-spacing:.04em;opacity:.85;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .detail-body .specs{list-style:none;margin:0 0 14px;padding:0;font-size:14px;line-height:1.55;color:#5b4636}
   .detail-body .specs li{padding:6px 0 6px 14px;position:relative;border-bottom:1px solid #e7d9c5}
   .detail-body .specs li::before{content:"";position:absolute;left:0;top:14px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
-  .detail-body .fine{font-size:11.5px;line-height:1.55;opacity:.7;margin:0 0 20px;color:#8b7461}
+  .detail-body .fine{font-size:11.5px;line-height:1.55;margin:0 0 20px;color:var(--muted)}
   .detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-  .detail-actions .btn{display:inline-block;padding:12px 20px;border-radius:3px;font-size:14.5px;font-weight:600;text-decoration:none;border:0;background:#a5663b;color:#fff}
+  .detail-actions .btn{display:inline-block;padding:12px 20px;border-radius:3px;font-size:14.5px;font-weight:600;text-decoration:none;border:0;background:var(--accent);color:#fff}
   .detail-actions .btn:hover{background:#844d29}
   .detail-actions .btn-ghost{background:transparent;border:1px solid currentColor;padding:11px 18px;border-radius:3px;font-size:14.5px;color:#5b4636;opacity:.8}
   .detail-actions .btn-ghost:hover{opacity:1}
@@ -376,6 +376,8 @@
   </div>
 </header>
 
+<main id="main">
+
 <div class="wrap hero">
   <div>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep" aria-hidden="true">✦</span><span>Zodiac Crystal Bracelets</span></nav>
@@ -442,85 +444,85 @@
     <div id="collection-groups"><div class="group" id="fire" data-el="fire">
         <div class="group-head"><h3>Fire</h3><div class="rule"></div><span>Aries · Leo · Sagittarius</span></div>
         <div class="group-grid">
-          <article class="p-card" id="aries" data-sign="aries" tabindex="0" role="button" aria-label="Read the story of Aries">
+          <div class="p-card" id="aries" data-sign="aries" tabindex="0" role="button" aria-label="Read the story of Aries">
           <div class="p-media"><img src="../photos/zodiac/warm-01.webp" alt="Aries crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Mar 21 – Apr 19</div>
           <h3>Aries</h3>
           <div class="p-theme">A brave beginning</div>
-        </article><article class="p-card" id="leo" data-sign="leo" tabindex="0" role="button" aria-label="Read the story of Leo">
+        </div><div class="p-card" id="leo" data-sign="leo" tabindex="0" role="button" aria-label="Read the story of Leo">
           <div class="p-media"><img src="../photos/zodiac/warm-05.webp" alt="Leo crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Jul 23 – Aug 22</div>
           <h3>Leo</h3>
           <div class="p-theme">Quiet confidence</div>
-        </article><article class="p-card" id="sagittarius" data-sign="sagittarius" tabindex="0" role="button" aria-label="Read the story of Sagittarius">
+        </div><div class="p-card" id="sagittarius" data-sign="sagittarius" tabindex="0" role="button" aria-label="Read the story of Sagittarius">
           <div class="p-media"><img src="../photos/zodiac/warm-09.webp" alt="Sagittarius crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Nov 23 – Dec 21</div>
           <h3>Sagittarius</h3>
           <div class="p-theme">The open road</div>
-        </article>
+        </div>
         </div>
       </div>
       <div class="group" id="earth" data-el="earth">
         <div class="group-head"><h3>Earth</h3><div class="rule"></div><span>Taurus · Virgo · Capricorn</span></div>
         <div class="group-grid">
-          <article class="p-card" id="taurus" data-sign="taurus" tabindex="0" role="button" aria-label="Read the story of Taurus">
+          <div class="p-card" id="taurus" data-sign="taurus" tabindex="0" role="button" aria-label="Read the story of Taurus">
           <div class="p-media"><img src="../photos/zodiac/warm-02.webp" alt="Taurus crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Apr 20 – May 20</div>
           <h3>Taurus</h3>
           <div class="p-theme">Joy at your own pace</div>
-        </article><article class="p-card" id="virgo" data-sign="virgo" tabindex="0" role="button" aria-label="Read the story of Virgo">
+        </div><div class="p-card" id="virgo" data-sign="virgo" tabindex="0" role="button" aria-label="Read the story of Virgo">
           <div class="p-media"><img src="../photos/zodiac/warm-06.webp" alt="Virgo crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Aug 23 – Sep 22</div>
           <h3>Virgo</h3>
           <div class="p-theme">Room for imperfection</div>
-        </article><article class="p-card" id="capricorn" data-sign="capricorn" tabindex="0" role="button" aria-label="Read the story of Capricorn">
+        </div><div class="p-card" id="capricorn" data-sign="capricorn" tabindex="0" role="button" aria-label="Read the story of Capricorn">
           <div class="p-media"><img src="../photos/zodiac/warm-10.webp" alt="Capricorn crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Dec 22 – Jan 19</div>
           <h3>Capricorn</h3>
           <div class="p-theme">One step higher</div>
-        </article>
+        </div>
         </div>
       </div>
       <div class="group" id="air" data-el="air">
         <div class="group-head"><h3>Air</h3><div class="rule"></div><span>Gemini · Libra · Aquarius</span></div>
         <div class="group-grid">
-          <article class="p-card" id="gemini" data-sign="gemini" tabindex="0" role="button" aria-label="Read the story of Gemini">
+          <div class="p-card" id="gemini" data-sign="gemini" tabindex="0" role="button" aria-label="Read the story of Gemini">
           <div class="p-media"><img src="../photos/zodiac/warm-03.webp" alt="Gemini crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">May 21 – Jun 21</div>
           <h3>Gemini</h3>
           <div class="p-theme">A thread of curiosity</div>
-        </article><article class="p-card" id="libra" data-sign="libra" tabindex="0" role="button" aria-label="Read the story of Libra">
+        </div><div class="p-card" id="libra" data-sign="libra" tabindex="0" role="button" aria-label="Read the story of Libra">
           <div class="p-media"><img src="../photos/zodiac/warm-07.webp" alt="Libra crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Sep 23 – Oct 23</div>
           <h3>Libra</h3>
           <div class="p-theme">A balance of your own</div>
-        </article><article class="p-card" id="aquarius" data-sign="aquarius" tabindex="0" role="button" aria-label="Read the story of Aquarius">
+        </div><div class="p-card" id="aquarius" data-sign="aquarius" tabindex="0" role="button" aria-label="Read the story of Aquarius">
           <div class="p-media"><img src="../photos/zodiac/warm-11.webp" alt="Aquarius crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Jan 20 – Feb 18</div>
           <h3>Aquarius</h3>
           <div class="p-theme">A world of your own</div>
-        </article>
+        </div>
         </div>
       </div>
       <div class="group" id="water" data-el="water">
         <div class="group-head"><h3>Water</h3><div class="rule"></div><span>Cancer · Scorpio · Pisces</span></div>
         <div class="group-grid">
-          <article class="p-card" id="cancer" data-sign="cancer" tabindex="0" role="button" aria-label="Read the story of Cancer">
+          <div class="p-card" id="cancer" data-sign="cancer" tabindex="0" role="button" aria-label="Read the story of Cancer">
           <div class="p-media"><img src="../photos/zodiac/warm-04.webp" alt="Cancer crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Jun 22 – Jul 22</div>
           <h3>Cancer</h3>
           <div class="p-theme">A place to come home to</div>
-        </article><article class="p-card" id="scorpio" data-sign="scorpio" tabindex="0" role="button" aria-label="Read the story of Scorpio">
+        </div><div class="p-card" id="scorpio" data-sign="scorpio" tabindex="0" role="button" aria-label="Read the story of Scorpio">
           <div class="p-media"><img src="../photos/zodiac/warm-08.webp" alt="Scorpio crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Oct 24 – Nov 22</div>
           <h3>Scorpio</h3>
           <div class="p-theme">True to yourself</div>
-        </article><article class="p-card" id="pisces" data-sign="pisces" tabindex="0" role="button" aria-label="Read the story of Pisces">
+        </div><div class="p-card" id="pisces" data-sign="pisces" tabindex="0" role="button" aria-label="Read the story of Pisces">
           <div class="p-media"><img src="../photos/zodiac/warm-12.webp" alt="Pisces crystal bracelet styled in warm light" loading="lazy" decoding="async" width="400" height="500"><div class="p-view">Read the story →</div></div>
           <div class="p-dates">Feb 19 – Mar 20</div>
           <h3>Pisces</h3>
           <div class="p-theme">A tender dream</div>
-        </article>
+        </div>
         </div>
       </div></div>
     <p class="collection-note">AI-styled imagery; stone colors, patterns and inclusions vary from piece to piece. Check the material sheet and the physical piece for bead order and exact sizes.</p>
@@ -697,6 +699,8 @@
   </div>
 </div>
 
+</main>
+
 <footer class="foot">
   <div class="wrap">
     <div class="foot-top">
@@ -724,6 +728,7 @@
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
+  <a class="to-top" id="toTop" href="#top" aria-label="Back to top">↑</a>
 </footer>
 
 <div class="modal" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
@@ -734,7 +739,6 @@
   </div>
 </div>
 
-<a class="to-top" id="toTop" href="#top" aria-label="Back to top">↑</a>
 
 <script>
 const SIGNS = [{"no": "01", "id": "aries", "name": "Aries", "element": "Fire", "elementKey": "fire", "dates": "Mar 21 – Apr 19", "start": [3, 21], "end": [4, 19], "theme": "A brave beginning", "story": "Peach and gold inclusions glow between soft lavender beads. A double-terminated clear quartz point gives the design a sense of direction, a little compass for the first day of something new.", "gift": "May each brave step bring you closer to where you want to be.", "specs": ["Lavender, red hematoid quartz, gold hematoid quartz — 12 mm", "Clear quartz double point — 9 × 11 × 16 mm", "Clear quartz spacers — 9 × 6 × 13 mm, 8 × 12 × 10 mm"], "warm": "../photos/zodiac/warm-01.webp", "white": "../photos/zodiac/white-01.webp"}, {"no": "02", "id": "taurus", "name": "Taurus", "element": "Earth", "elementKey": "earth", "dates": "Apr 20 – May 20", "start": [4, 20], "end": [5, 20], "theme": "Joy at your own pace", "story": "Butter-yellow fluorite meets two touches of pale aquamarine. Faceted clear quartz catches the light between round beads, a quiet detail for someone who notices the small pleasures of an ordinary day.", "gift": "May you always find a moment to sit in the sunshine.", "specs": ["Aquamarine, clear quartz, white azeztulite, yellow fluorite — 13 mm", "Clear quartz double point — 4 × 13 × 9 mm", "Faceted clear quartz — 10 × 10 × 12 mm"], "warm": "../photos/zodiac/warm-02.webp", "white": "../photos/zodiac/white-02.webp"}, {"no": "03", "id": "gemini", "name": "Gemini", "element": "Air", "elementKey": "air", "dates": "May 21 – Jun 21", "start": [5, 21], "end": [6, 21], "theme": "A thread of curiosity", "story": "Pink, yellow, blue and lilac alternate with smoky quartz. A tiny ring of clear beads gives the eye a place to pause. For the friend with a hundred ideas and one they are ready to follow.", "gift": "May your curiosity always lead to a good story.", "specs": ["Star rose quartz, yellow fluorite, grapefruit rose quartz, aquamarine, clear quartz — 13 mm", "Smoky quartz, gold hematoid quartz, lavender — 12 mm", "Clear quartz bead ring — 4 mm"], "warm": "../photos/zodiac/warm-03.webp", "white": "../photos/zodiac/white-03.webp"}, {"no": "04", "id": "cancer", "name": "Cancer", "element": "Water", "elementKey": "water", "dates": "Jun 22 – Jul 22", "start": [6, 22], "end": [7, 22], "theme": "A place to come home to", "story": "Pale aquamarine and moonstone meet the deeper flash of labradorite. A clear quartz cube looks like sea ice. The changing blues echo the tide, a reminder to save a little care for yourself.", "gift": "May the people you hold close hold you close, too.", "specs": ["Clear quartz bead ring — 4 mm", "Clear quartz — 8 mm, 12 mm", "Aquamarine — 10 mm, 13 mm", "Blue moonstone, labradorite — 12 mm", "Clear quartz cube — 9 × 9 × 9 mm"], "warm": "../photos/zodiac/warm-04.webp", "white": "../photos/zodiac/white-04.webp"}, {"no": "05", "id": "leo", "name": "Leo", "element": "Fire", "elementKey": "fire", "dates": "Jul 23 – Aug 22", "start": [7, 23], "end": [8, 22], "theme": "Quiet confidence", "story": "Golden tiger’s eye shines among smoky quartz and wine-red garnet. A single purple lepidolite bead sits beside a slim gold-tone spacer. Bright and deep colors meet in a tribute to quiet confidence.", "gift": "May you feel as sure of yourself backstage as in the spotlight.", "specs": ["Lepidolite, yellow tower quartz, golden tiger’s eye, white azeztulite — 13 mm", "Black-gold super seven, garnet — 12 mm", "Smoky quartz — 14 mm"], "warm": "../photos/zodiac/warm-05.webp", "white": "../photos/zodiac/white-05.webp"}, {"no": "06", "id": "virgo", "name": "Virgo", "element": "Earth", "elementKey": "earth", "dates": "Aug 23 – Sep 22", "start": [8, 23], "end": [9, 22], "theme": "Room for imperfection", "story": "Clear quartz spaces out lemon yellow, pale blue and grapefruit pink. A lone lilac kunzite bead breaks the pattern. It is a little celebration of the details that make an imperfect day beautiful.", "gift": "May you give yourself the same thoughtful care you give your work.", "specs": ["Clear quartz, aquamarine, kunzite — 12 mm", "Yellow fluorite, citrine, grapefruit rose quartz — 13 mm"], "warm": "../photos/zodiac/warm-06.webp", "white": "../photos/zodiac/white-06.webp"}, {"no": "07", "id": "libra", "name": "Libra", "element": "Air", "elementKey": "air", "dates": "Sep 23 – Oct 23", "start": [9, 23], "end": [10, 23], "theme": "A balance of your own", "story": "Grapefruit pink and soft lilac meet clear quartz. A delicate ring of small beads faces a bold double point across the bracelet. The balance between them is a reminder to give your own wishes weight.", "gift": "May the choice that feels right to you have a voice, too.", "specs": ["Clear quartz bead ring — 4 mm", "Clear quartz, kunzite — 12 mm", "Grapefruit rose quartz — 13 mm", "Lavender — 11 mm", "Clear quartz double point — 9 × 11 × 18 mm"], "warm": "../photos/zodiac/warm-07.webp", "white": "../photos/zodiac/white-07.webp"}, {"no": "08", "id": "scorpio", "name": "Scorpio", "element": "Water", "elementKey": "water", "dates": "Oct 24 – Nov 22", "start": [10, 24], "end": [11, 22], "theme": "True to yourself", "story": "Wine-red garnet sits among smoky brown beads and golden tiger’s eye. Two freeform pieces of clear quartz open a small window of light in the darker palette, a symbol of space to call your own.", "gift": "May there always be room for the things that matter to you.", "specs": ["Freeform clear quartz — 3 × 12 × 12 mm", "Smoky quartz, yellow tower quartz, garnet — 12 mm", "Golden tiger’s eye — 11 mm"], "warm": "../photos/zodiac/warm-08.webp", "white": "../photos/zodiac/white-08.webp"}, {"no": "09", "id": "sagittarius", "name": "Sagittarius", "element": "Fire", "elementKey": "fire", "dates": "Nov 23 – Dec 21", "start": [11, 23], "end": [12, 21], "theme": "The open road", "story": "A rose quartz double point sits across from a rounded pink block. A single aquamarine bead adds a patch of sky to the pink and lilac palette. A gift for someone ready to book that first ticket.", "gift": "May the places on your wish list become roads you have traveled.", "specs": ["Lavender, star rose quartz — 12 mm", "Grapefruit rose quartz, aquamarine, clear quartz — 13 mm", "Rose quartz nugget — 9 × 11 × 11 mm", "Rose quartz double point — 10 × 16 × 11 mm"], "warm": "../photos/zodiac/warm-09.webp", "white": "../photos/zodiac/white-09.webp"}, {"no": "10", "id": "capricorn", "name": "Capricorn", "element": "Earth", "elementKey": "earth", "dates": "Dec 22 – Jan 19", "start": [12, 22], "end": [1, 19], "theme": "One step higher", "story": "Polished black agate and smoky quartz frame a clear quartz cube. A fine gold-tone spacer catches the eye. The little cube suggests a stair, a tribute to the daily work behind a milestone.", "gift": "May you pause on the way up to see how far you have come.", "specs": ["White azeztulite — 13 mm", "Smoky quartz, black agate, clear quartz, black-gold super seven — 12 mm", "Clear quartz cube — 9 × 9 × 9 mm"], "warm": "../photos/zodiac/warm-10.webp", "white": "../photos/zodiac/white-10.webp"}, {"no": "11", "id": "aquarius", "name": "Aquarius", "element": "Air", "elementKey": "air", "dates": "Jan 20 – Feb 18", "start": [1, 20], "end": [2, 18], "theme": "A world of your own", "story": "Pale yellow, pink and lavender circle a freeform piece of clear quartz. Its irregular silhouette fits easily among the rounds, a small portrait of individuality and belonging.", "gift": "May your most unusual ideas find people who understand them.", "specs": ["Clear quartz bead ring — 4 mm", "Clear quartz, grapefruit rose quartz, white azeztulite, citrine — 13 mm", "Lavender — 12 mm", "Freeform clear quartz — 11 × 11 × 14 mm"], "warm": "../photos/zodiac/warm-11.webp", "white": "../photos/zodiac/white-11.webp"}, {"no": "12", "id": "pisces", "name": "Pisces", "element": "Water", "elementKey": "water", "dates": "Feb 19 – Mar 20", "start": [2, 19], "end": [3, 20], "theme": "A tender dream", "story": "Misty blue agate and aquamarine fade into lilac. The crisp outline of a rose quartz cube stands out among the soft colors, a symbol of staying tender while keeping your own boundaries.", "gift": "May you keep your dreams close and take care of the dreamer, too.", "specs": ["Aquamarine, grapefruit rose quartz — 13 mm", "Lavender, kunzite, citrine, black-gold super seven — 12 mm", "Blue lace agate — 11 mm", "Rose quartz cube — 11 × 11 × 11 mm", "Star rose quartz — 12 × 9 × 10 mm"], "warm": "../photos/zodiac/warm-12.webp", "white": "../photos/zodiac/white-12.webp"}];
